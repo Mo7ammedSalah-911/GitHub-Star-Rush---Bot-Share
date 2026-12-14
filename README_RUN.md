@@ -101,6 +101,35 @@ python scripts/send_input.py --file tests/fixtures/sample_events.json
 .\scripts\watch_tables.ps1
 ```
 
+## Add an event directly to Kafka
+
+```bash
+bash scripts/add_event.sh
+```
+
+Windows PowerShell:
+```powershell
+.\scripts\add_event.ps1
+```
+
+Enter an event field by field, review its JSON, and confirm before sending. The tool sends directly
+to `github-stars` or `github-dropped`, using `event_id` as the Kafka key. NiFi's live GitHub
+ingestion is left running. Direct events skip NiFi's duplicate check and allow-list filter, so
+unique event IDs are your responsibility. No actor login is requested or sent.
+For `created_at`, enter only the UTC date (`yyyy-MM-dd`); the current UTC time is added automatically.
+
+Quick send with defaults and the hand-input tests:
+```bash
+python3 scripts/hand_input.py --quick
+python3 tests/test_hand_input.py
+```
+
+PowerShell:
+```powershell
+python scripts/hand_input.py --quick
+python tests/test_hand_input.py
+```
+
 # Use only saved files (no internet)
 
 In `.env` set `LIVE_SOURCE=off`, then a clean start:

@@ -5,7 +5,7 @@ It starts the Spark Thrift Server, creates one global temp view, and reads it
 with PyHive (the same driver Superset uses).
 
 Run on your PC (needs Java 17 or 21):
-  pip install pyspark==4.1.2 pyhive thrift && python3 tests/test_thrift_link.py
+  pip install pyspark==4.1.3 pyhive thrift && python3 tests/test_thrift_link.py
 """
 import time
 

@@ -7,7 +7,10 @@ Run commands from the repository root, the directory containing `docker-compose.
 - Docker Desktop or Docker Engine must be running, with `docker compose`.
 - About 8 GB of free RAM is recommended.
 - Internet access is needed to pull images and, with `LIVE_SOURCE=on`, to read GitHub.
-- On Windows, use WSL or Git Bash for the Bash scripts. The Docker commands also work in PowerShell.
+- On Windows, use Git Bash configured for Docker Desktop, or WSL with Docker Desktop WSL integration
+  enabled, for the Bash scripts. Check that `docker info` in Bash and PowerShell reports the same
+  Docker server; otherwise the shells control separate Docker engines. The Docker commands also work
+  directly in PowerShell.
 
 ## 2. Prepare folders
 
@@ -124,11 +127,14 @@ continue running. Use `bash start_all.sh --no-logs` if you want the script to re
 
 ### Windows PowerShell - recommended
 
-Run from PowerShell with WSL or Git Bash installed:
+Run from PowerShell with WSL Docker Desktop integration enabled. The empty temporary Docker config
+avoids a Windows credential-helper `exec format error` in WSL; these images are public.
 
 ```powershell
-bash start_all.sh
+bash -c 'mkdir -p /tmp/gsr-docker-config; printf "{}" > /tmp/gsr-docker-config/config.json; export DOCKER_CONFIG=/tmp/gsr-docker-config; bash start_all.sh'
 ```
+
+From Git Bash configured for Docker Desktop, run `bash start_all.sh`.
 
 ### Manual clean start - Linux / macOS / WSL / Git Bash
 
@@ -204,6 +210,40 @@ Copy-Item tests/fixtures/sample_events.json data/input/
 python scripts/send_input.py --file tests/fixtures/sample_events.json
 ```
 
+### Enter one event directly in Kafka
+
+Linux / macOS / WSL / Git Bash:
+
+```bash
+bash scripts/add_event.sh
+```
+
+Windows PowerShell:
+
+```powershell
+.\scripts\add_event.ps1
+```
+
+The interactive tool asks for one field at a time, previews the exact Kafka JSON, then sends it
+with `event_id` as the Kafka key. It checks that `gsr-kafka` and both topics are ready first.
+The live NiFi GitHub flow keeps running in parallel. Direct events **skip NiFi**, so they do not
+go through its duplicate check or allow-list filter; choose unique event IDs yourself. The tool
+never asks for or sends an actor login.
+For `created_at`, enter only the UTC date (`yyyy-MM-dd`); the current UTC time is added automatically.
+
+Non-interactive one-event test:
+
+```bash
+python3 scripts/hand_input.py --quick
+```
+
+```powershell
+python scripts/hand_input.py --quick
+```
+
+Use `python3 scripts/hand_input.py --help` (PowerShell: `python scripts/hand_input.py --help`)
+for the colorized command help.
+
 For the menu, run `python3 scripts/send_input.py` (Linux etc.) or `python scripts/send_input.py`
 (PowerShell). For one typed event use `--hand-made`.
 
@@ -249,6 +289,16 @@ bash scripts/check_kafka.sh github-dropped 10
 
 ## 8. Run the tests
 
+Run the direct-input unit tests:
+
+```bash
+python3 tests/test_hand_input.py
+```
+
+```powershell
+python tests/test_hand_input.py
+```
+
 Run the Spark transform test in the running Spark container:
 
 ### Linux / macOS / WSL / Git Bash
@@ -263,20 +313,20 @@ docker compose exec spark /opt/spark/bin/spark-submit /opt/tests/test_transforms
 docker compose exec spark /opt/spark/bin/spark-submit /opt/tests/test_transforms.py
 ```
 
-The Thrift link test runs on the host and requires Java 17 or 21 plus `pyspark==4.1.2`,
+The Thrift link test runs on the host and requires Java 17 or 21 plus `pyspark==4.1.3`,
 `pyhive==0.7.0`, and `thrift==0.16.0`.
 
 Linux / macOS / WSL / Git Bash:
 
 ```bash
-python3 -m pip install pyspark==4.1.2 pyhive==0.7.0 thrift==0.16.0
+python3 -m pip install pyspark==4.1.3 pyhive==0.7.0 thrift==0.16.0
 python3 tests/test_thrift_link.py
 ```
 
 Windows PowerShell:
 
 ```powershell
-py -m pip install pyspark==4.1.2 pyhive==0.7.0 thrift==0.16.0
+py -m pip install pyspark==4.1.3 pyhive==0.7.0 thrift==0.16.0
 py tests/test_thrift_link.py
 ```
 
@@ -309,6 +359,9 @@ Windows PowerShell (with Bash available):
 bash scripts/reset.sh
 ```
 
+For WSL, Docker Desktop WSL integration must be enabled so this script resets the same engine as
+PowerShell Docker commands.
+
 After reset, start with `bash start_all.sh` or the manual clean start in section 4.
 If you run only `docker compose down -v` manually, also remove old `checkpoints/` before starting
 against the newly empty Kafka volume.
@@ -328,6 +381,7 @@ against the newly empty Kafka volume.
 
 | Problem | What to do |
 |---|---|
+| WSL Bash and PowerShell show different Docker containers | Enable Docker Desktop WSL integration for the distro used by Bash, then compare `docker info` in both shells. |
 | Port already in use (`8080`, `8081`, `9092`, `4040`, `10000`, or `8088`) | Stop the other program using that port, then start the project again. |
 | NiFi starts slowly or its page does not open | Wait 3-5 minutes and check `docker compose logs --tail=50 nifi`. |
 | Dashboard is empty | Check that Kafka has messages, Spark is running, and `superset-setup` completed; inspect `docker compose logs --tail=100 spark superset-setup`. |

@@ -9,7 +9,7 @@ Steps:
 Run inside Docker:
   docker compose exec spark /opt/spark/bin/spark-submit /opt/tests/test_transforms.py
 Run on your PC (needs Java 17 or 21):
-  pip install pyspark==4.1.2 && python3 tests/test_transforms.py
+  pip install pyspark==4.1.3 && python3 tests/test_transforms.py
 """
 import json
 import os

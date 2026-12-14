@@ -6,7 +6,7 @@
 
 [![Apache NiFi](https://img.shields.io/badge/Apache%20NiFi-1.28.1-728E9B?style=for-the-badge&logo=apachenifi&logoColor=white)](https://nifi.apache.org/)
 [![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-4.4.0%20KRaft-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)](https://kafka.apache.org/)
-[![Apache Spark](https://img.shields.io/badge/Spark-4.1.2%20Structured%20Streaming-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org/)
+[![Apache Spark](https://img.shields.io/badge/Spark-4.1.3%20Structured%20Streaming-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org/)
 [![Apache Superset](https://img.shields.io/badge/Apache%20Superset-6.1.0-20A6C9?style=for-the-badge&logo=apachesuperset&logoColor=white)](https://superset.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Python](https://img.shields.io/badge/PySpark-Python%203-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -55,8 +55,8 @@ This is **Project 9, "GitHub Star Rush and Bot Share"**, from the *Real-Time Dat
 | Source | GitHub Events API | Unauthenticated limit: 60 requests per hour |
 | Ingest and filter | Apache NiFi | 1.28.1, standard processors only |
 | Message backbone | Apache Kafka | 4.4.0, KRaft mode, one broker, no ZooKeeper |
-| Processing | Apache Spark (PySpark) | 4.1.2 Structured Streaming, Scala 2.13, Java 21, `local[*]` mode |
-| Kafka connector | `spark-sql-kafka-0-10` | `_2.13:4.1.2`, must match your Spark and Scala versions |
+| Processing | Apache Spark (PySpark) | 4.1.3 Structured Streaming, Scala 2.13, Java 21, `local[*]` mode |
+| Kafka connector | `spark-sql-kafka-0-10` | `_2.13:4.1.3`, must match your Spark and Scala versions |
 | SQL access | Spark Thrift Server | Started inside the Spark job, port 10000 |
 | Dashboard | Apache Superset | 6.1.0 with the PyHive driver |
 | Runtime | Docker Compose | On Windows, use WSL2 |
@@ -192,6 +192,16 @@ ls data/recorded                                # raw GitHub files appear (every
 
 Data appears after the first GitHub poll (up to 2 minutes) plus the first Spark micro-batch (10 seconds).
 
+### Add an event by hand
+
+Run `bash scripts/add_event.sh` (Linux/macOS/WSL/Git Bash) or
+`.\scripts\add_event.ps1` (Windows PowerShell) to enter and review one event at a time.
+The tool sends directly to Kafka while the live NiFi GitHub flow continues. These events skip
+NiFi's duplicate check and allow-list filter, so you are responsible for unique event IDs.
+It never asks for or sends an actor login. For a non-interactive default event, run
+`python3 scripts/hand_input.py --quick` (PowerShell: `python scripts/hand_input.py --quick`).
+For `created_at`, enter only the UTC date (`yyyy-MM-dd`); the current UTC time is added automatically.
+
 Stop: `docker compose down` | Clean restart: `sh scripts/reset.sh`
 
 ### Service URLs and ports
@@ -265,10 +275,14 @@ github-star-rush/
 ├── tests/
 │   ├── test_transforms.py      Spark logic test without Kafka (compares with expected counts)
 │   ├── test_thrift_link.py     Proves SQL clients can read Spark views via the Thrift Server
+│   ├── test_hand_input.py      Direct Kafka input validation, schema and card-layout tests
 │   └── fixtures/
 │       └── sample_events.json  23 hand-made events with known expected results
 │
 ├── scripts/
+│   ├── add_event.sh            Linux/macOS/WSL/Git Bash launcher for direct Kafka hand entry
+│   ├── add_event.ps1           Windows PowerShell launcher for direct Kafka hand entry
+│   ├── hand_input.py           Colorized event cards, schema validation and keyed Kafka producer
 │   ├── check_kafka.sh          Shows messages and end offsets of a Kafka topic
 │   ├── save_fallback.sh        Saves real GitHub responses into data/recorded/
 │   ├── expected_counts.py      Re-implements the NiFi rules in plain Python
@@ -469,7 +483,7 @@ cat data/output/spark_console.log          # saved copy
 /opt/spark/bin/spark-submit --master "local[*]" \
   --driver-java-options "-Dlog4j2.configurationFile=file:/opt/app/log4j2.properties" \
   --conf spark.jars.ivy=/tmp/ivy --conf spark.ui.showConsoleProgress=false \
-  --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.2 \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.3 \
   /opt/app/stream_job.py
 ```
 
@@ -534,7 +548,7 @@ After a change run `docker compose up -d`. **NiFi settings need a rebuilt flow:*
 
 | Variable | Default |
 |:--|:--|
-| `SPARK_VERSION` | `4.1.2` |
+| `SPARK_VERSION` | `4.1.3` |
 | `SCALA_VERSION` | `2.13` |
 | `KAFKA_VERSION` | `4.4.0` |
 | `NIFI_VERSION` | `1.28.1` |
@@ -648,10 +662,10 @@ Procedures and screenshot guidance for each test are in `docs/TESTING.md`.
 docker compose exec spark /opt/spark/bin/spark-submit /opt/tests/test_transforms.py
 
 # On your PC (Java 17 or 21)
-pip install pyspark==4.1.2 && python3 tests/test_transforms.py
+pip install pyspark==4.1.3 && python3 tests/test_transforms.py
 
 # Thrift link (Spark -> SQL client)
-pip install pyspark==4.1.2 pyhive thrift && python3 tests/test_thrift_link.py
+pip install pyspark==4.1.3 pyhive thrift && python3 tests/test_thrift_link.py
 ```
 
 `test_transforms.py` applies the NiFi rules in Python (`expected_counts.py`), runs the same data through the Spark functions and prints `[OK]` / `[FAIL]` per check (kept, bots, stars, dropped, top repo).
