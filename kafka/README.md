@@ -56,6 +56,14 @@ docker compose ps kafka
 docker compose logs --tail=30 kafka
 ```
 
+## Export every message
+
+```bash
+bash scripts/export_kafka.sh
+```
+
+This writes `data/kafka_out/github-stars.jsonl` and `data/kafka_out/github-dropped.jsonl`.
+
 ## Important notes
 
 - Kafka data lives in a Docker volume. `docker compose down -v` **deletes it** (clean start). `docker compose down` keeps it.

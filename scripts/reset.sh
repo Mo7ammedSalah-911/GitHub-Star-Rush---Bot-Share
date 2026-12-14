@@ -13,6 +13,9 @@ docker compose down -v
 docker run --rm \
   -v "$(pwd)/checkpoints:/work/checkpoints" \
   -v "$(pwd)/data/output:/work/output" \
-  alpine sh -c "find /work/checkpoints /work/output -mindepth 1 ! -name .gitkeep -delete"
+  -v "$(pwd)/data/input:/work/input" \
+  -v "$(pwd)/data/nifi_out:/work/nifi_out" \
+  -v "$(pwd)/data/kafka_out:/work/kafka_out" \
+  alpine sh -c "find /work/checkpoints /work/output /work/input /work/nifi_out /work/kafka_out -mindepth 1 ! -name .gitkeep -delete"
 
 echo "Clean. Start again with:  docker compose up -d --build"

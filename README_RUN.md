@@ -26,7 +26,7 @@ It prepares the folders, cleans the old run, builds and starts everything, waits
 
 ```bash
 # 1. prepare folders
-mkdir -p data/input data/recorded data/output checkpoints nifi/flow-export
+mkdir -p data/input data/recorded data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output checkpoints nifi/flow-export
 chmod -R 777 data checkpoints nifi/flow-export
 
 # 2. clean the old run (deletes Kafka, NiFi, Spark state)
@@ -85,7 +85,23 @@ cp data/recorded/*.json data/input/
 ```
 (NiFi reads the files and deletes them from `data/input`.)
 
-## Use only saved files (no internet)
+## Send input or export Kafka
+
+```bash
+python3 scripts/send_input.py
+python3 scripts/send_input.py --file tests/fixtures/sample_events.json
+python3 scripts/send_input.py --hand-made
+bash scripts/watch_tables.sh
+bash scripts/export_kafka.sh
+```
+
+PowerShell:
+```powershell
+python scripts/send_input.py --file tests/fixtures/sample_events.json
+.\scripts\watch_tables.ps1
+```
+
+# Use only saved files (no internet)
 
 In `.env` set `LIVE_SOURCE=off`, then a clean start:
 ```bash

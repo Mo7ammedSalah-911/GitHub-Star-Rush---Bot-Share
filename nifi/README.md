@@ -35,7 +35,7 @@ Dropped event (`github-dropped`):
 ```
 `reason` is `duplicate` (already seen) or `not_relevant` (type not in the allow-list).
 
-## The flow: 15 processors + 2 controller services
+## The flow: 17 processors + 2 controller services
 
 Everything is inside the process group **GitHub Star Rush**. On the NiFi canvas you first see only this one box. **Double-click it** to see the processors.
 
@@ -56,6 +56,8 @@ Everything is inside the process group **GitHub Star Rush**. On the NiFi canvas 
 | 7b | Build dropped JSON | `ReplaceText` |
 | 8 | Publish to Kafka (kept) | `PublishKafka` |
 | 8b | Publish to Kafka (dropped) | `PublishKafka` |
+| 7c | Save kept JSON | `PutFile` - writes `data/nifi_out/kept` |
+| 7d | Save dropped JSON | `PutFile` - writes `data/nifi_out/dropped` |
 
 Controller services: **Cache Server** and **Cache Client** (the memory used to remember event ids for 1 hour).
 

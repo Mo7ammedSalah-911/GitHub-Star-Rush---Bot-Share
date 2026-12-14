@@ -49,13 +49,14 @@ Every `REPORT_INTERVAL_SEC` seconds (default 20) Spark prints one report with 7 
 
 Watch it:
 ```bash
-docker compose logs -f --tail=0 spark
+bash scripts/watch_tables.sh
 ```
-The same clean output is saved in `data/output/spark_console.log`.
+On Windows PowerShell run `.\scripts\watch_tables.ps1`.
+The terminal is colored; `data/output/spark_console.log` contains clean text with ANSI codes removed.
 
 ## Output files (`data/output/`)
 
-`top_repos.csv`, `top_repos_all.csv`, `hot_repos.csv`, `bot_share.csv`, `spark_console.log`
+`top_repos.csv`, `top_repos_all.csv`, `hot_repos.csv`, `bot_share.csv`, `event_mix.csv`, `dropped_events.csv`, `spark_console.log`
 
 ## Settings (`.env`)
 

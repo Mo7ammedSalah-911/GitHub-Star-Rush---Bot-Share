@@ -4,6 +4,12 @@ checkpoints/*
 data/output/*
 !data/output/.gitkeep
 data/input/*.json
+data/nifi_out/kept/*
+data/nifi_out/dropped/*
+data/kafka_out/*
+!data/nifi_out/kept/.gitkeep
+!data/nifi_out/dropped/.gitkeep
+!data/kafka_out/.gitkeep
 spark/.ivy2/
 __pycache__/
 *.pyc

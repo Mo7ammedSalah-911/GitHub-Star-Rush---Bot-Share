@@ -227,7 +227,7 @@ github-star-rush/
 │
 ├── nifi/                       STAGE 1 - INGEST + FILTER
 │   ├── README.md               NiFi documentation
-│   ├── deploy_flow.py          Builds the flow via the NiFi REST API (15 processors, 2 services)
+│   ├── deploy_flow.py          Builds the flow via the NiFi REST API (17 processors, 2 services)
 │   └── flow-export/
 │       ├── .gitkeep
 │       └── github_star_rush_flow.json   Exported flow definition (deliverable)
@@ -256,8 +256,9 @@ github-star-rush/
 │   ├── README.md               Explains the three folders
 │   ├── input/                  INPUT    JSON files that NiFi GetFile reads (then deletes)
 │   ├── recorded/               RECORDED raw GitHub responses saved by NiFi / save_fallback.sh
-│   └── output/                 OUTPUT   spark_console.log, top_repos.csv, top_repos_all.csv,
-│                                        hot_repos.csv, bot_share.csv
+│   ├── nifi_out/               OUTPUT   final kept/dropped JSON saved by NiFi PutFile
+│   ├── kafka_out/              OUTPUT   complete JSONL exports of both Kafka topics
+│   └── output/                 OUTPUT   console log and all CSV snapshots
 │
 ├── checkpoints/                CHECKPOINT - Spark query progress (restart test)
 │
@@ -271,6 +272,10 @@ github-star-rush/
 │   ├── check_kafka.sh          Shows messages and end offsets of a Kafka topic
 │   ├── save_fallback.sh        Saves real GitHub responses into data/recorded/
 │   ├── expected_counts.py      Re-implements the NiFi rules in plain Python
+│   ├── send_input.py           Validates and sends saved or hand-made JSON input
+│   ├── export_kafka.sh         Exports both Kafka topics to data/kafka_out/
+│   ├── watch_tables.sh         Follows the Spark console in a second terminal
+│   ├── watch_tables.ps1        PowerShell version of the Spark log watch
 │   └── reset.sh                Wipes containers, volumes, checkpoints and output
 │
 └── docs/
@@ -284,6 +289,9 @@ github-star-rush/
 |:--|:--|:--|:--|
 | `data/input/` | Replay / test input | You | NiFi `GetFile` (deletes after reading) |
 | `data/recorded/` | Library of real raw responses | NiFi `PutFile`, `save_fallback.sh` | You (copy to `input/` to replay) |
+| `data/nifi_out/kept/` | Kept JSON published from NiFi | NiFi `PutFile` | You / evidence |
+| `data/nifi_out/dropped/` | Dropped JSON published from NiFi | NiFi `PutFile` | You / evidence |
+| `data/kafka_out/` | Complete Kafka topic exports | `scripts/export_kafka.sh` | You |
 | `data/output/` | Results and console log | Spark | You |
 | `checkpoints/` | Spark progress | Spark | Spark (on restart) |
 | `nifi/flow-export/` | Flow definition | `deploy_flow.py` | You (hand-in) |
@@ -307,7 +315,7 @@ NiFi collects the events, cleans and filters them, and publishes to Kafka. `nifi
 8. **Publishes** kept events to `github-stars` and dropped ones to `github-dropped`.
 
 <details>
-<summary><b>The flow: 15 processors and 2 controller services</b></summary>
+<summary><b>The flow: 17 processors and 2 controller services</b></summary>
 
 | # | Processor | Type | Job |
 |:-:|:--|:--|:--|
@@ -465,7 +473,7 @@ cat data/output/spark_console.log          # saved copy
   /opt/app/stream_job.py
 ```
 
-**Output files** (`data/output/`): `top_repos.csv`, `top_repos_all.csv`, `hot_repos.csv`, `bot_share.csv`, `spark_console.log`
+**Output files** (`data/output/`): `top_repos.csv`, `top_repos_all.csv`, `hot_repos.csv`, `bot_share.csv`, `event_mix.csv`, `dropped_events.csv`, `spark_console.log`
 
 > **Why "Top by stars" may show few repos:** GitHub's public feed is a small sample, only about 2 of 100 events are stars. That is why the default star window is **60 minutes** and why the all-time leaderboard and the "hot repos" table exist.
 

@@ -48,6 +48,7 @@ spark = (
     .config("spark.sql.session.timeZone", "UTC")
     .config("spark.sql.shuffle.partitions", "4")  # small data, so few partitions
     .config("spark.sql.ansi.enabled", "false")  # Spark 4 is strict by default
+    .config("spark.sql.streaming.metricsEnabled", "false")
     .config("spark.sql.warehouse.dir", "/tmp/spark-warehouse")
     .config(
         "spark.hadoop.javax.jdo.option.ConnectionURL",
@@ -66,6 +67,15 @@ spark.sparkContext.setLogLevel("ERROR")
 MAX_ROWS = 10
 BAR_WIDTH = 20
 REPO_WIDTH = 42
+
+ANSI_RESET = "\033[0m"
+ANSI_BOLD_CYAN = "\033[1;36m"
+ANSI_GREEN = "\033[32m"
+ANSI_RED = "\033[31m"
+ANSI_YELLOW = "\033[33m"
+
+
+# # A short comment above every function that says what it is for.
 
 
 # ---------------------------------------------------------------------------
@@ -113,9 +123,10 @@ def cell(value):
 def make_bar(value, maximum):
     """A small text bar, for example ████████░░░░░░░░░░░░"""
     if not maximum or not value:
-        return "░" * BAR_WIDTH
+        return ANSI_YELLOW + ("░" * BAR_WIDTH) + ANSI_RESET
     filled = max(1, round(BAR_WIDTH * value / maximum))
-    return "█" * filled + "░" * (BAR_WIDTH - filled)
+    color = ANSI_RED if isinstance(value, float) and value >= 50 else ANSI_GREEN
+    return color + ("█" * filled) + ANSI_YELLOW + ("░" * (BAR_WIDTH - filled)) + ANSI_RESET
 
 
 def now_utc():
@@ -161,14 +172,23 @@ def build_table(title, columns, rows, footer=None, subtitle=None,
         return left + mid.join("─" * (w + 2) for w in widths) + right
 
     def make_row(values):
-        parts = [
-            (v.rjust(w) if n else v.ljust(w))
-            for v, w, n in zip(values, widths, numeric)
-        ]
+        parts = []
+        for v, w, n in zip(values, widths, numeric):
+            if n:
+                try:
+                    number = float(v.replace(",", "").replace("%", ""))
+                    number_color = ANSI_RED if number >= 50 else ANSI_GREEN
+                except (ValueError, AttributeError):
+                    number_color = ANSI_GREEN
+                parts.append(number_color + v.rjust(w) + ANSI_RESET)
+            elif "\033[" in v:
+                parts.append(v.ljust(w))
+            else:
+                parts.append(v.ljust(w))
         return "│ " + " │ ".join(parts) + " │"
 
     inner = sum(w + 2 for w in widths) + len(widths) - 1
-    out = [f"■ {title}"]
+    out = [ANSI_BOLD_CYAN + f"■ {title}" + ANSI_RESET]
     if subtitle:
         out.append(f"  {subtitle}")
     out += [border("┌", "┬", "┐"), make_row(heads), border("├", "┼", "┤")]
@@ -450,6 +470,12 @@ def handle_event_mix(batch_df, batch_id):
     ]
     table.sort(key=lambda row: (-row[3], row[0]))
     grand = sum(row[3] for row in table)
+    if table:
+        write_csv_rows(
+            "event_mix.csv",
+            ["event_type", "humans", "bots", "total", "bot_share_pct"],
+            table,
+        )
     publish(
         "mix",
         rows=table[:MAX_ROWS],
@@ -469,6 +495,12 @@ def handle_dropped(batch_df, batch_id):
         ([reason, n, pct(n, grand)] for reason, n in totals.items()),
         key=lambda x: -x[1],
     )
+    if table:
+        write_csv_rows(
+            "dropped_events.csv",
+            ["reason", "records", "share_pct"],
+            table,
+        )
     set_kpi(dropped=grand)
     publish("dropped", rows=table, footer=f"dropped total = {grand:,}")
 

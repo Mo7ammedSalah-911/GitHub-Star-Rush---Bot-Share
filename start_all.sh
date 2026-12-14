@@ -64,9 +64,9 @@ fi
 
 # ---------- 2. folders ----------
 step "2/7  Preparing folders"
-mkdir -p data/input data/recorded data/output checkpoints nifi/flow-export
+mkdir -p data/input data/recorded data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output checkpoints nifi/flow-export
 chmod -R 777 data checkpoints nifi/flow-export 2>/dev/null || warn "chmod needs sudo here (run: sudo chmod -R 777 data checkpoints nifi/flow-export)"
-ok "data/input  data/recorded  data/output  checkpoints  nifi/flow-export"
+ok "data/input  data/recorded  data/nifi_out  data/kafka_out  data/output  checkpoints  nifi/flow-export"
 
 # ---------- 3. clean ----------
 step "3/7  Stopping old containers"
@@ -74,6 +74,7 @@ if [ "$CLEAN" -eq 1 ]; then
   $DC down -v --remove-orphans
   ok "Old containers and volumes removed (clean start)"
   rm -rf checkpoints/* 2>/dev/null
+  find data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output -mindepth 1 -not -name .gitkeep -delete 2>/dev/null || true
   ok "Old Spark checkpoints removed"
 else
   $DC down --remove-orphans
@@ -131,8 +132,8 @@ except Exception:
   fi
 fi
 if [ -n "$N_PROC" ]; then
-  ok "NiFi processors inside the group 'GitHub Star Rush': ${N_PROC} (expected 15)"
-  if [ "$N_PROC" != "15" ]; then
+  ok "NiFi processors inside the group 'GitHub Star Rush': ${N_PROC} (expected 17)"
+  if [ "$N_PROC" != "17" ]; then
     warn "The flow is an older version. For the newest flow run a clean start:  bash start_all.sh"
   fi
 else

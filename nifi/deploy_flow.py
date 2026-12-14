@@ -3,7 +3,7 @@ deploy_flow.py - builds the whole NiFi flow automatically (no clicking needed).
 
 It talks to NiFi's REST API and creates:
   * 2 controller services (the cache that DetectDuplicate needs)
-  * 15 processors
+  * 17 processors
   * the connections between them
 Then it starts everything and saves a copy of the flow in nifi/flow-export/.
 
@@ -394,6 +394,34 @@ def main():
         auto_terminate=["failure"],
     )
 
+    # ----- Save kept and dropped JSON after they are built for local evidence -----
+    save_kept = add_processor(
+        g,
+        PUT_FILE,
+        "7c. Save kept JSON (data/nifi_out/kept)",
+        2250,
+        250,
+        {
+            "Directory": "/data/nifi_out/kept",
+            "Conflict Resolution Strategy": "replace",
+            "Create Missing Directories": "true",
+        },
+        auto_terminate=["success", "failure"],
+    )
+    save_dropped = add_processor(
+        g,
+        PUT_FILE,
+        "7d. Save dropped JSON (data/nifi_out/dropped)",
+        2250,
+        750,
+        {
+            "Directory": "/data/nifi_out/dropped",
+            "Conflict Resolution Strategy": "replace",
+            "Create Missing Directories": "true",
+        },
+        auto_terminate=["success", "failure"],
+    )
+
     # ----- Publish to Kafka (one JSON per message) -----
     def kafka_props(topic):
         return {
@@ -440,6 +468,8 @@ def main():
     connect(g, reason_filter, dropped_json, ["success"])
     connect(g, kept_json, pub_kept, ["success"])
     connect(g, dropped_json, pub_dropped, ["success"])
+    connect(g, kept_json, save_kept, ["success"])
+    connect(g, dropped_json, save_dropped, ["success"])
     connect(g, pub_kept, pub_kept, ["failure"])  # retry on failure
     connect(g, pub_dropped, pub_dropped, ["failure"])
     print("Created processors and connections.")
