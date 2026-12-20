@@ -1,0 +1,42 @@
+{
+  "processorStatus": {
+    "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+    "id": "90906848-01a2-1000-8379-cc0202725f38",
+    "name": "1b. Read saved file (fallback)",
+    "runStatus": "Running",
+    "statsLastRefreshed": "23:45:28 UTC",
+    "aggregateSnapshot": {
+      "id": "90906848-01a2-1000-8379-cc0202725f38",
+      "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+      "name": "1b. Read saved file (fallback)",
+      "type": "GetFile",
+      "runStatus": "Running",
+      "executionNode": "ALL",
+      "bytesRead": 10496,
+      "bytesWritten": 10496,
+      "read": "10.25 KB",
+      "written": "10.25 KB",
+      "flowFilesIn": 0,
+      "bytesIn": 0,
+      "input": "0 (0 bytes)",
+      "flowFilesOut": 2,
+      "bytesOut": 10496,
+      "output": "2 (10.25 KB)",
+      "taskCount": 26,
+      "tasksDurationNanos": 934354192,
+      "tasks": "26",
+      "tasksDuration": "00:00:00.934",
+      "activeThreadCount": 0,
+      "terminatedThreadCount": 0,
+      "processingPerformanceStatus": {
+        "identifier": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "cpuDuration": 0,
+        "contentReadDuration": 0,
+        "contentWriteDuration": 0,
+        "sessionCommitDuration": 0,
+        "garbageCollectionDuration": 0
+      }
+    }
+  },
+  "canRead": true
+}

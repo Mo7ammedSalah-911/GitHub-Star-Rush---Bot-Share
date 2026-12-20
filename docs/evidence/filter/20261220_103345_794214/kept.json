@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "filter-cases-c59b56c0-f2",
+    "event_type": "PushEvent",
+    "repo": "filter-cases-c59b56c0/demo/push",
+    "is_bot": true,
+    "is_star": false,
+    "created_at": "2026-12-20T10:30:02Z"
+  },
+  {
+    "event_id": "filter-cases-c59b56c0-f5",
+    "event_type": "PushEvent",
+    "repo": "filter-cases-c59b56c0/demo/bot",
+    "is_bot": true,
+    "is_star": false,
+    "created_at": "2026-12-20T10:30:06Z"
+  },
+  {
+    "event_id": "filter-cases-c59b56c0-f1",
+    "event_type": "WatchEvent",
+    "repo": "filter-cases-c59b56c0/demo/star",
+    "is_bot": false,
+    "is_star": true,
+    "created_at": "2026-12-20T10:30:01Z"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "kept_before_restart": 1326,
+  "kept_after_spark_restart": 1326,
+  "duplicate_event_ids": 18,
+  "repeated_kept_messages": 36
+}

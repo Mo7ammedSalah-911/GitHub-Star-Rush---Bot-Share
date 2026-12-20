@@ -1,0 +1,20 @@
+[
+  {
+    "event_id": "filter-cases-7f14fe9c-f1",
+    "event_type": "WatchEvent",
+    "reason": "duplicate",
+    "created_at": "2026-12-20T01:24:20Z"
+  },
+  {
+    "event_id": "filter-cases-7f14fe9c-f3",
+    "event_type": "MemberEvent",
+    "reason": "not_relevant",
+    "created_at": "2026-12-20T01:24:18Z"
+  },
+  {
+    "event_id": "filter-cases-7f14fe9c-f4",
+    "event_type": "PushEvent",
+    "reason": "not_relevant",
+    "created_at": "2026-12-20T01:24:19Z"
+  }
+]

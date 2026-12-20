@@ -1,0 +1,42 @@
+{
+  "processorStatus": {
+    "groupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+    "id": "92c2f001-01a2-1000-a0e3-9661ab8442ba",
+    "name": "2. Split events (one per FlowFile)",
+    "runStatus": "Running",
+    "statsLastRefreshed": "09:53:43 UTC",
+    "aggregateSnapshot": {
+      "id": "92c2f001-01a2-1000-a0e3-9661ab8442ba",
+      "groupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+      "name": "2. Split events (one per FlowFile)",
+      "type": "SplitJson",
+      "runStatus": "Running",
+      "executionNode": "ALL",
+      "bytesRead": 5294,
+      "bytesWritten": 3843,
+      "read": "5.17 KB",
+      "written": "3.75 KB",
+      "flowFilesIn": 1,
+      "bytesIn": 5294,
+      "input": "1 (5.17 KB)",
+      "flowFilesOut": 23,
+      "bytesOut": 3843,
+      "output": "23 (3.75 KB)",
+      "taskCount": 1,
+      "tasksDurationNanos": 23872873,
+      "tasks": "1",
+      "tasksDuration": "00:00:00.023",
+      "activeThreadCount": 0,
+      "terminatedThreadCount": 0,
+      "processingPerformanceStatus": {
+        "identifier": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+        "cpuDuration": 0,
+        "contentReadDuration": 0,
+        "contentWriteDuration": 0,
+        "sessionCommitDuration": 0,
+        "garbageCollectionDuration": 0
+      }
+    }
+  },
+  "canRead": true
+}

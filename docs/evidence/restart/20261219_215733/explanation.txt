@@ -1,0 +1,1 @@
+NiFi's DetectDuplicate cache is in memory. After a NiFi restart, events can be published again, so NiFi/Spark may see at-least-once duplicates. Spark checkpoints in checkpoints/ resume offsets and must not fully reprocess.

@@ -1,0 +1,216 @@
+{
+  "expected": {
+    "kept": 18,
+    "dropped": 5,
+    "stars": 8,
+    "bots": 3,
+    "humans": 15,
+    "bot_share_pct": 16.7
+  },
+  "fixture_window_deltas": {
+    "bot_share": [
+      {
+        "key": [
+          1797792180
+        ],
+        "values": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792240
+        ],
+        "values": [
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "key": [
+          1797792300
+        ],
+        "values": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "key": [
+          1797792360
+        ],
+        "values": [
+          4,
+          0,
+          4
+        ]
+      },
+      {
+        "key": [
+          1797792480
+        ],
+        "values": [
+          4,
+          0,
+          4
+        ]
+      },
+      {
+        "key": [
+          1797792420
+        ],
+        "values": [
+          2,
+          0,
+          2
+        ]
+      }
+    ],
+    "event_mix": [
+      {
+        "key": [
+          1797792000,
+          "WatchEvent",
+          "Human"
+        ],
+        "values": [
+          3
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "WatchEvent",
+          "Human"
+        ],
+        "values": [
+          5
+        ]
+      },
+      {
+        "key": [
+          1797792000,
+          "PushEvent",
+          "Bot"
+        ],
+        "values": [
+          2
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "PullRequestEvent",
+          "Bot"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "PullRequestEvent",
+          "Human"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "IssuesEvent",
+          "Human"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "IssueCommentEvent",
+          "Human"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "ForkEvent",
+          "Human"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "CreateEvent",
+          "Human"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "PushEvent",
+          "Human"
+        ],
+        "values": [
+          2
+        ]
+      }
+    ],
+    "dropped_events": [
+      {
+        "key": [
+          1797792240,
+          "not_relevant"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792300,
+          "not_relevant"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792360,
+          "not_relevant"
+        ],
+        "values": [
+          1
+        ]
+      },
+      {
+        "key": [
+          1797792240,
+          "duplicate"
+        ],
+        "values": [
+          2
+        ]
+      }
+    ]
+  },
+  "fixture_prefix": "end-to-end-a2b34cb5",
+  "event_count": 23
+}

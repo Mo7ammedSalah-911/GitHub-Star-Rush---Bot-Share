@@ -1,0 +1,15 @@
+{
+  "before": {
+    "star": 8,
+    "activity": 10,
+    "unmatched": 3,
+    "duplicate": 2
+  },
+  "after": {
+    "star": 16,
+    "activity": 20,
+    "unmatched": 6,
+    "duplicate": 4
+  },
+  "prefix": "filter-sample-4ac49d30"
+}

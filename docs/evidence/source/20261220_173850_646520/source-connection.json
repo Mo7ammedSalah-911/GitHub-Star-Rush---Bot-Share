@@ -1,0 +1,46 @@
+{
+  "component": {
+    "id": "92c3def2-01a2-1000-ded1-6b999cc861d5",
+    "versionedComponentId": "e3ecc32b-96f8-3bc1-9863-342098979c9d",
+    "parentGroupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+    "source": {
+      "id": "92c2ee92-01a2-1000-670e-34ac55249b2b",
+      "versionedComponentId": "050b317b-8b40-3bb6-a446-b2b5b5d99ad8",
+      "type": "PROCESSOR",
+      "groupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+      "name": "1b. Read saved file (fallback)",
+      "running": true,
+      "comments": ""
+    },
+    "destination": {
+      "id": "92c2f001-01a2-1000-a0e3-9661ab8442ba",
+      "versionedComponentId": "23859b78-718a-3387-bc7e-11ffa04a3fa8",
+      "type": "PROCESSOR",
+      "groupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+      "name": "2. Split events (one per FlowFile)",
+      "running": true,
+      "comments": ""
+    },
+    "labelIndex": 1,
+    "zIndex": 0,
+    "selectedRelationships": [
+      "success"
+    ],
+    "availableRelationships": [
+      "success"
+    ],
+    "backPressureObjectThreshold": 10000,
+    "backPressureDataSizeThreshold": "1 GB",
+    "flowFileExpiration": "0 sec",
+    "prioritizers": [],
+    "bends": [],
+    "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+    "loadBalanceCompression": "DO_NOT_COMPRESS",
+    "loadBalanceStatus": "LOAD_BALANCE_NOT_CONFIGURED"
+  },
+  "counts": {
+    "queued": 0,
+    "in": 3,
+    "out": 3
+  }
+}

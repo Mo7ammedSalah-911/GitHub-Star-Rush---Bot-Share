@@ -1,0 +1,1 @@
+Kafka kept count before Spark restart: 789; after Spark restart: 789. NiFi restart caused 36 kept messages for 18 event IDs; each ID was delivered twice. The in-memory NiFi DetectDuplicate cache was cleared by restart, so this is at-least-once delivery. Spark checkpoint offsets were retained.

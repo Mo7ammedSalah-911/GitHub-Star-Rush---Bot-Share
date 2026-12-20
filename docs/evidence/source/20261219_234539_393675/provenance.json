@@ -1,0 +1,458 @@
+{
+  "id": "90b23860-01a2-1000-c921-f9897202d56d",
+  "uri": "http://nifi:8080/nifi-api/provenance/90b23860-01a2-1000-c921-f9897202d56d",
+  "submissionTime": "12/19/2026 23:45:28.673 UTC",
+  "expiration": "12/20/2026 00:15:28.782 UTC",
+  "percentCompleted": 100,
+  "finished": true,
+  "request": {
+    "searchTerms": {
+      "Component ID": {
+        "value": "90906848-01a2-1000-8379-cc0202725f38",
+        "inverse": false
+      }
+    },
+    "maxResults": 100
+  },
+  "results": {
+    "provenanceEvents": [
+      {
+        "id": "1285",
+        "eventId": 1285,
+        "eventTime": "12/19/2026 23:45:15.493 UTC",
+        "eventDuration": 6,
+        "lineageDuration": 15,
+        "eventType": "RECEIVE",
+        "flowFileUuid": "932d4413-5246-4d43-bd89-3ee0dbe786dc",
+        "fileSize": "5.17 KB",
+        "fileSizeBytes": 5294,
+        "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "componentId": "90906848-01a2-1000-8379-cc0202725f38",
+        "componentType": "GetFile",
+        "componentName": "1b. Read saved file (fallback)",
+        "attributes": [
+          {
+            "name": "absolute.path",
+            "value": "/data/input/"
+          },
+          {
+            "name": "file.creationTime",
+            "value": "2026-12-19T23:44:57+0000"
+          },
+          {
+            "name": "file.group",
+            "value": "root"
+          },
+          {
+            "name": "file.lastAccessTime",
+            "value": "2026-12-19T23:44:57+0000"
+          },
+          {
+            "name": "file.lastModifiedTime",
+            "value": "2026-12-19T23:44:57+0000"
+          },
+          {
+            "name": "file.owner",
+            "value": "root"
+          },
+          {
+            "name": "file.permissions",
+            "value": "rw-r--r--"
+          },
+          {
+            "name": "filename",
+            "value": "source-645e483a.json"
+          },
+          {
+            "name": "path",
+            "value": "/"
+          },
+          {
+            "name": "uuid",
+            "value": "932d4413-5246-4d43-bd89-3ee0dbe786dc"
+          }
+        ],
+        "parentUuids": [],
+        "childUuids": [],
+        "transitUri": "file:/data/input/source-645e483a.json",
+        "contentEqual": false,
+        "inputContentAvailable": false,
+        "outputContentAvailable": true,
+        "outputContentClaimSection": "2",
+        "outputContentClaimContainer": "default",
+        "outputContentClaimIdentifier": "1797723239803-2",
+        "outputContentClaimOffset": 18778,
+        "outputContentClaimFileSize": "5.17 KB",
+        "outputContentClaimFileSizeBytes": 5294,
+        "replayAvailable": false,
+        "replayExplanation": "Cannot replay data from Provenance Event because the Source FlowFile Queue with ID No Value no longer exists",
+        "sourceConnectionIdentifier": "No Value"
+      },
+      {
+        "id": "1028",
+        "eventId": 1028,
+        "eventTime": "12/19/2026 23:40:59.960 UTC",
+        "eventDuration": 6,
+        "lineageDuration": 14,
+        "eventType": "RECEIVE",
+        "flowFileUuid": "563f2036-5dd6-4d9c-bccb-5a7465f866a7",
+        "fileSize": "5.08 KB",
+        "fileSizeBytes": 5202,
+        "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "componentId": "90906848-01a2-1000-8379-cc0202725f38",
+        "componentType": "GetFile",
+        "componentName": "1b. Read saved file (fallback)",
+        "attributes": [
+          {
+            "name": "absolute.path",
+            "value": "/data/input/"
+          },
+          {
+            "name": "file.creationTime",
+            "value": "2026-12-19T23:40:57+0000"
+          },
+          {
+            "name": "file.group",
+            "value": "root"
+          },
+          {
+            "name": "file.lastAccessTime",
+            "value": "2026-12-19T23:40:57+0000"
+          },
+          {
+            "name": "file.lastModifiedTime",
+            "value": "2026-12-19T23:40:57+0000"
+          },
+          {
+            "name": "file.owner",
+            "value": "root"
+          },
+          {
+            "name": "file.permissions",
+            "value": "rw-r--r--"
+          },
+          {
+            "name": "filename",
+            "value": "diag-5e8d92f4.json"
+          },
+          {
+            "name": "path",
+            "value": "/"
+          },
+          {
+            "name": "uuid",
+            "value": "563f2036-5dd6-4d9c-bccb-5a7465f866a7"
+          }
+        ],
+        "parentUuids": [],
+        "childUuids": [],
+        "transitUri": "file:/data/input/diag-5e8d92f4.json",
+        "contentEqual": false,
+        "inputContentAvailable": false,
+        "outputContentAvailable": true,
+        "outputContentClaimSection": "2",
+        "outputContentClaimContainer": "default",
+        "outputContentClaimIdentifier": "1797723239803-2",
+        "outputContentClaimOffset": 12168,
+        "outputContentClaimFileSize": "5.08 KB",
+        "outputContentClaimFileSizeBytes": 5202,
+        "replayAvailable": false,
+        "replayExplanation": "Cannot replay data from Provenance Event because the Source FlowFile Queue with ID No Value no longer exists",
+        "sourceConnectionIdentifier": "No Value"
+      },
+      {
+        "id": "771",
+        "eventId": 771,
+        "eventTime": "12/19/2026 23:37:29.546 UTC",
+        "eventDuration": 2,
+        "lineageDuration": 7,
+        "eventType": "RECEIVE",
+        "flowFileUuid": "d9120299-0c75-4a67-a72a-bb259b8e71ad",
+        "fileSize": "5.17 KB",
+        "fileSizeBytes": 5294,
+        "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "componentId": "90906848-01a2-1000-8379-cc0202725f38",
+        "componentType": "GetFile",
+        "componentName": "1b. Read saved file (fallback)",
+        "attributes": [
+          {
+            "name": "absolute.path",
+            "value": "/data/input/"
+          },
+          {
+            "name": "file.creationTime",
+            "value": "2026-12-19T23:37:13+0000"
+          },
+          {
+            "name": "file.group",
+            "value": "root"
+          },
+          {
+            "name": "file.lastAccessTime",
+            "value": "2026-12-19T23:37:13+0000"
+          },
+          {
+            "name": "file.lastModifiedTime",
+            "value": "2026-12-19T23:37:13+0000"
+          },
+          {
+            "name": "file.owner",
+            "value": "root"
+          },
+          {
+            "name": "file.permissions",
+            "value": "rw-r--r--"
+          },
+          {
+            "name": "filename",
+            "value": "source-7ce4e7a1.json"
+          },
+          {
+            "name": "path",
+            "value": "/"
+          },
+          {
+            "name": "uuid",
+            "value": "d9120299-0c75-4a67-a72a-bb259b8e71ad"
+          }
+        ],
+        "parentUuids": [],
+        "childUuids": [],
+        "transitUri": "file:/data/input/source-7ce4e7a1.json",
+        "contentEqual": false,
+        "inputContentAvailable": false,
+        "outputContentAvailable": true,
+        "outputContentClaimSection": "1",
+        "outputContentClaimContainer": "default",
+        "outputContentClaimIdentifier": "1797723139889-1",
+        "outputContentClaimOffset": 32626,
+        "outputContentClaimFileSize": "5.17 KB",
+        "outputContentClaimFileSizeBytes": 5294,
+        "replayAvailable": false,
+        "replayExplanation": "Cannot replay data from Provenance Event because the Source FlowFile Queue with ID No Value no longer exists",
+        "sourceConnectionIdentifier": "No Value"
+      },
+      {
+        "id": "514",
+        "eventId": 514,
+        "eventTime": "12/19/2026 23:35:39.841 UTC",
+        "eventDuration": 1,
+        "lineageDuration": 7,
+        "eventType": "RECEIVE",
+        "flowFileUuid": "d6cdea01-6444-426c-a924-c93becbfd039",
+        "fileSize": "5.17 KB",
+        "fileSizeBytes": 5294,
+        "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "componentId": "90906848-01a2-1000-8379-cc0202725f38",
+        "componentType": "GetFile",
+        "componentName": "1b. Read saved file (fallback)",
+        "attributes": [
+          {
+            "name": "absolute.path",
+            "value": "/data/input/"
+          },
+          {
+            "name": "file.creationTime",
+            "value": "2026-12-19T23:35:30+0000"
+          },
+          {
+            "name": "file.group",
+            "value": "root"
+          },
+          {
+            "name": "file.lastAccessTime",
+            "value": "2026-12-19T23:35:30+0000"
+          },
+          {
+            "name": "file.lastModifiedTime",
+            "value": "2026-12-19T23:35:30+0000"
+          },
+          {
+            "name": "file.owner",
+            "value": "root"
+          },
+          {
+            "name": "file.permissions",
+            "value": "rw-r--r--"
+          },
+          {
+            "name": "filename",
+            "value": "source-160cf46c.json"
+          },
+          {
+            "name": "path",
+            "value": "/"
+          },
+          {
+            "name": "uuid",
+            "value": "d6cdea01-6444-426c-a924-c93becbfd039"
+          }
+        ],
+        "parentUuids": [],
+        "childUuids": [],
+        "transitUri": "file:/data/input/source-160cf46c.json",
+        "contentEqual": false,
+        "inputContentAvailable": false,
+        "outputContentAvailable": true,
+        "outputContentClaimSection": "1",
+        "outputContentClaimContainer": "default",
+        "outputContentClaimIdentifier": "1797723139889-1",
+        "outputContentClaimOffset": 24232,
+        "outputContentClaimFileSize": "5.17 KB",
+        "outputContentClaimFileSizeBytes": 5294,
+        "replayAvailable": false,
+        "replayExplanation": "Cannot replay data from Provenance Event because the Source FlowFile Queue with ID No Value no longer exists",
+        "sourceConnectionIdentifier": "No Value"
+      },
+      {
+        "id": "257",
+        "eventId": 257,
+        "eventTime": "12/19/2026 23:33:59.654 UTC",
+        "eventDuration": 2,
+        "lineageDuration": 10,
+        "eventType": "RECEIVE",
+        "flowFileUuid": "8583d040-2dc8-4429-84bb-b71354613223",
+        "fileSize": "5.17 KB",
+        "fileSizeBytes": 5294,
+        "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "componentId": "90906848-01a2-1000-8379-cc0202725f38",
+        "componentType": "GetFile",
+        "componentName": "1b. Read saved file (fallback)",
+        "attributes": [
+          {
+            "name": "absolute.path",
+            "value": "/data/input/"
+          },
+          {
+            "name": "file.creationTime",
+            "value": "2026-12-19T23:33:58+0000"
+          },
+          {
+            "name": "file.group",
+            "value": "root"
+          },
+          {
+            "name": "file.lastAccessTime",
+            "value": "2026-12-19T23:33:58+0000"
+          },
+          {
+            "name": "file.lastModifiedTime",
+            "value": "2026-12-19T23:33:58+0000"
+          },
+          {
+            "name": "file.owner",
+            "value": "root"
+          },
+          {
+            "name": "file.permissions",
+            "value": "rw-r--r--"
+          },
+          {
+            "name": "filename",
+            "value": "source-558576a1.json"
+          },
+          {
+            "name": "path",
+            "value": "/"
+          },
+          {
+            "name": "uuid",
+            "value": "8583d040-2dc8-4429-84bb-b71354613223"
+          }
+        ],
+        "parentUuids": [],
+        "childUuids": [],
+        "transitUri": "file:/data/input/source-558576a1.json",
+        "contentEqual": false,
+        "inputContentAvailable": false,
+        "outputContentAvailable": true,
+        "outputContentClaimSection": "1",
+        "outputContentClaimContainer": "default",
+        "outputContentClaimIdentifier": "1797723139889-1",
+        "outputContentClaimOffset": 12839,
+        "outputContentClaimFileSize": "5.17 KB",
+        "outputContentClaimFileSizeBytes": 5294,
+        "replayAvailable": false,
+        "replayExplanation": "Cannot replay data from Provenance Event because the Source FlowFile Queue with ID No Value no longer exists",
+        "sourceConnectionIdentifier": "No Value"
+      },
+      {
+        "id": "0",
+        "eventId": 0,
+        "eventTime": "12/19/2026 23:32:20.045 UTC",
+        "eventDuration": 111,
+        "lineageDuration": 161,
+        "eventType": "RECEIVE",
+        "flowFileUuid": "d70867fc-b95f-4f90-ac93-26fafe7fe435",
+        "fileSize": "5.17 KB",
+        "fileSizeBytes": 5294,
+        "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "componentId": "90906848-01a2-1000-8379-cc0202725f38",
+        "componentType": "GetFile",
+        "componentName": "1b. Read saved file (fallback)",
+        "attributes": [
+          {
+            "name": "absolute.path",
+            "value": "/data/input/"
+          },
+          {
+            "name": "file.creationTime",
+            "value": "2026-12-19T23:32:08+0000"
+          },
+          {
+            "name": "file.group",
+            "value": "root"
+          },
+          {
+            "name": "file.lastAccessTime",
+            "value": "2026-12-19T23:32:08+0000"
+          },
+          {
+            "name": "file.lastModifiedTime",
+            "value": "2026-12-19T23:32:08+0000"
+          },
+          {
+            "name": "file.owner",
+            "value": "root"
+          },
+          {
+            "name": "file.permissions",
+            "value": "rw-r--r--"
+          },
+          {
+            "name": "filename",
+            "value": "source-afc15762.json"
+          },
+          {
+            "name": "path",
+            "value": "/"
+          },
+          {
+            "name": "uuid",
+            "value": "d70867fc-b95f-4f90-ac93-26fafe7fe435"
+          }
+        ],
+        "parentUuids": [],
+        "childUuids": [],
+        "transitUri": "file:/data/input/source-afc15762.json",
+        "contentEqual": false,
+        "inputContentAvailable": false,
+        "outputContentAvailable": true,
+        "outputContentClaimSection": "1",
+        "outputContentClaimContainer": "default",
+        "outputContentClaimIdentifier": "1797723139889-1",
+        "outputContentClaimOffset": 0,
+        "outputContentClaimFileSize": "5.17 KB",
+        "outputContentClaimFileSizeBytes": 5294,
+        "replayAvailable": false,
+        "replayExplanation": "Cannot replay data from Provenance Event because the Source FlowFile Queue with ID No Value no longer exists",
+        "sourceConnectionIdentifier": "No Value"
+      }
+    ],
+    "total": "6",
+    "totalCount": 6,
+    "generated": "23:45:28 UTC",
+    "oldestEvent": "12/19/2026 23:32:20 UTC",
+    "timeOffset": 0
+  }
+}

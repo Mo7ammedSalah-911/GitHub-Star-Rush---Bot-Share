@@ -1,0 +1,42 @@
+{
+  "processorStatus": {
+    "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+    "id": "90906e7f-01a2-1000-a5ac-c2d60d0cb0e0",
+    "name": "8. Publish to Kafka (kept)",
+    "runStatus": "Stopped",
+    "statsLastRefreshed": "01:07:00 UTC",
+    "aggregateSnapshot": {
+      "id": "90906e7f-01a2-1000-a5ac-c2d60d0cb0e0",
+      "groupId": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+      "name": "8. Publish to Kafka (kept)",
+      "type": "PublishKafka_2_6",
+      "runStatus": "Stopped",
+      "executionNode": "ALL",
+      "bytesRead": 3136,
+      "bytesWritten": 0,
+      "read": "3.06 KB",
+      "written": "0 bytes",
+      "flowFilesIn": 18,
+      "bytesIn": 3136,
+      "input": "18 (3.06 KB)",
+      "flowFilesOut": 0,
+      "bytesOut": 0,
+      "output": "0 (0 bytes)",
+      "taskCount": 2,
+      "tasksDurationNanos": 775452328,
+      "tasks": "2",
+      "tasksDuration": "00:00:00.775",
+      "activeThreadCount": 0,
+      "terminatedThreadCount": 0,
+      "processingPerformanceStatus": {
+        "identifier": "90905e8d-01a2-1000-16bd-5ff3280a8384",
+        "cpuDuration": 0,
+        "contentReadDuration": 0,
+        "contentWriteDuration": 0,
+        "sessionCommitDuration": 0,
+        "garbageCollectionDuration": 0
+      }
+    }
+  },
+  "canRead": true
+}

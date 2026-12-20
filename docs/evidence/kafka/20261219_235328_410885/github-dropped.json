@@ -1,0 +1,32 @@
+[
+  {
+    "event_id": "kafka-d6f5326c-1003",
+    "event_type": "WatchEvent",
+    "reason": "duplicate",
+    "created_at": "2026-12-19T23:46:58Z"
+  },
+  {
+    "event_id": "kafka-d6f5326c-1010",
+    "event_type": "PushEvent",
+    "reason": "duplicate",
+    "created_at": "2026-12-19T23:47:03Z"
+  },
+  {
+    "event_id": "kafka-d6f5326c-1019",
+    "event_type": "GollumEvent",
+    "reason": "not_relevant",
+    "created_at": "2026-12-19T23:46:49Z"
+  },
+  {
+    "event_id": "kafka-d6f5326c-1020",
+    "event_type": "MemberEvent",
+    "reason": "not_relevant",
+    "created_at": "2026-12-19T23:47:50Z"
+  },
+  {
+    "event_id": "kafka-d6f5326c-1021",
+    "event_type": "ReleaseEvent",
+    "reason": "not_relevant",
+    "created_at": "2026-12-19T23:48:51Z"
+  }
+]

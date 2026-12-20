@@ -1,0 +1,2303 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-947b4ccd-4878-49f6-ab41-84f465310ba6;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.2 in central
+	found org.apache.hadoop#hadoop-client-api;3.4.2 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.1 in central
+:: resolution report :: resolve 6480ms :: artifacts dl 3311ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.2 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.2 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-947b4ccd-4878-49f6-ab41-84f465310ba6
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/517ms)
+
+╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                             GITHUB STAR RUSH & BOT SHARE                                            ║
+╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                     Spark Structured Streaming   |   Kafka -> Spark -> Thrift Server -> Superset                    ║
+║   star window 60 min   |   bot window 1 min   |   mix window 5 min   |   watermark 10 min   |   report every 20 s   ║
+╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+✔ Thrift Server started on port 10000
+✔ 6 streaming queries running. First report in 20 s ...
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #1                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:25:25 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #2                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:25:30 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+  Σ total stars = 0   |   repos with stars = 0
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+  Σ kept = 0   |   bots = 0   |   humans = 0   |   bot share = 0.0%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+  Σ dropped total = 0
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #3                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:26:00 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+  Σ total stars = 0   |   repos with stars = 0
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+  Σ different repos seen = 0
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+  Σ kept = 0   |   bots = 0   |   humans = 0   |   bot share = 0.0%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+  Σ all events = 0   |   event types = 0
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+  Σ dropped total = 0
+
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-12c9ac05-4182-4746-ab56-485161641c44;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.2 in central
+	found org.apache.hadoop#hadoop-client-api;3.4.2 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.1 in central
+:: resolution report :: resolve 7356ms :: artifacts dl 489ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.2 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.2 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-12c9ac05-4182-4746-ab56-485161641c44
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/83ms)
+
+╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                             GITHUB STAR RUSH & BOT SHARE                                            ║
+╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                     Spark Structured Streaming   |   Kafka -> Spark -> Thrift Server -> Superset                    ║
+║   star window 60 min   |   bot window 1 min   |   mix window 5 min   |   watermark 10 min   |   report every 20 s   ║
+╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+✔ Thrift Server started on port 10000
+✔ 6 streaming queries running. First report in 20 s ...
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #1                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:28:20 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #2                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:31:17 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     8 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬─────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ STARS │                                    │
+├──────┼─────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 8   |   repos with stars = 3
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                              LIVE REPORT  #3                                                                              ║
+╟───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                               updated 09:32:25 UTC   |   refresh every 20 s                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   18 │       5 │     8 │          4 │    3 │     15 │        16.7 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬─────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ STARS │                                    │
+├──────┼─────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 8
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬─────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ STARS │                                    │
+├──────┼─────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 8   |   repos with stars = 3
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬─────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼─────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    4 │ source-e347463d/demo-org/new-repo   │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 4
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:24  │     3 │    1 │      2 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:25  │     3 │    1 │      2 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:26  │     4 │    1 │      3 │        25.0 │ █████░░░░░░░░░░░░░░░ │
+│ 09:27  │     3 │    0 │      3 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:28  │     3 │    0 │      3 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     2 │    0 │      2 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 18   |   bots = 3   |   humans = 15   |   bot share = 16.7%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │      8 │    0 │     8 │   0.0 │ ████████████████████ │
+│ PushEvent         │      2 │    2 │     4 │  50.0 │ ██████████░░░░░░░░░░ │
+│ PullRequestEvent  │      1 │    1 │     2 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      1 │    0 │     1 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      1 │    0 │     1 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      1 │    0 │     1 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      1 │    0 │     1 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 18   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │       3 │    60.0 │ ████████████████████ │
+│ duplicate    │       2 │    40.0 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 5
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                              LIVE REPORT  #4                                                                              ║
+╟───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                               updated 09:32:49 UTC   |   refresh every 20 s                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   18 │       5 │     8 │          4 │    3 │     15 │        16.7 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬─────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ STARS │                                    │
+├──────┼─────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 8
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬─────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ STARS │                                    │
+├──────┼─────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 8   |   repos with stars = 3
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬─────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼─────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ source-e347463d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    3 │ source-e347463d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    4 │ source-e347463d/demo-org/new-repo   │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+└──────┴─────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 4
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:24  │     3 │    1 │      2 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:25  │     3 │    1 │      2 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:26  │     4 │    1 │      3 │        25.0 │ █████░░░░░░░░░░░░░░░ │
+│ 09:27  │     3 │    0 │      3 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:28  │     3 │    0 │      3 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     2 │    0 │      2 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 18   |   bots = 3   |   humans = 15   |   bot share = 16.7%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │     16 │    0 │    16 │   0.0 │ ████████████████████ │
+│ PushEvent         │      4 │    4 │     8 │  50.0 │ ██████████░░░░░░░░░░ │
+│ PullRequestEvent  │      2 │    2 │     4 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 36   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │       3 │    60.0 │ ████████████████████ │
+│ duplicate    │       2 │    40.0 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 5
+
+09:33:51 ERROR Executor: Exception in task 0.0 in stage 36.0 (TID 55)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+09:33:51 ERROR Executor: Exception in task 1.0 in stage 36.0 (TID 56)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+09:33:51 ERROR TaskSetManager: Task 0 in stage 36.0 failed 1 times; aborting job
+09:33:51 ERROR MicroBatchExecution: Query bot_share [id = 4da6cc26-5290-4201-8806-9bc409edabda, runId = 60970618-d76e-40c5-b7a4-22daa89213a3] terminated with error
+org.apache.spark.sql.execution.streaming.sources.ForeachBatchUserFuncException: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/opt/app/stream_job.py", line 442, in handle_bot_share
+    rows = sorted(save_view(batch_df, "bot_share"), key=lambda r: r["window_start"])
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o668.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 36.0 failed 1 times, most recent failure: Lost task 0.0 in stage 36.0 (TID 55) (ea6706970a30 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2561)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+
+ SQLSTATE: 39000
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:60) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) ~[spark-core_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804) ~[spark-sql-api_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18) ~[scala-library-2.13.17.jar:?]
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347) [spark-sql_2.13-4.1.3.jar:4.1.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18) ~[scala-library-2.13.17.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804) ~[spark-sql-api_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307) [spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230) [spark-sql_2.13-4.1.3.jar:4.1.3]
+Caused by: py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/opt/app/stream_job.py", line 442, in handle_bot_share
+    rows = sorted(save_view(batch_df, "bot_share"), key=lambda r: r["window_start"])
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o668.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 36.0 failed 1 times, most recent failure: Lost task 0.0 in stage 36.0 (TID 55) (ea6706970a30 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2561)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+
+
+	at py4j.Protocol.getReturnValue(Protocol.java:476) ~[py4j-0.10.9.9.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:108) ~[py4j-0.10.9.9.jar:?]
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	... 34 more
+Traceback (most recent call last):
+  File "/opt/app/stream_job.py", line 594, in <module>
+    main()
+  File "/opt/app/stream_job.py", line 590, in main
+    spark.streams.awaitAnyTermination()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 603, in awaitAnyTermination
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+  File "/opt/app/stream_job.py", line 442, in handle_bot_share
+    rows = sorted(save_view(batch_df, "bot_share"), key=lambda r: r["window_start"])
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = 4da6cc26-5290-4201-8806-9bc409edabda, runId = 60970618-d76e-40c5-b7a4-22daa89213a3] terminated with exception: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/opt/app/stream_job.py", line 442, in handle_bot_share
+    rows = sorted(save_view(batch_df, "bot_share"), key=lambda r: r["window_start"])
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o668.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 36.0 failed 1 times, most recent failure: Lost task 0.0 in stage 36.0 (TID 55) (ea6706970a30 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2561)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-0 could be determined
+
+ SQLSTATE: 39000 SQLSTATE: XXKST
+=== Streaming Query ===
+Identifier: bot_share [id = 4da6cc26-5290-4201-8806-9bc409edabda, runId = 60970618-d76e-40c5-b7a4-22daa89213a3]
+Current Committed Offsets: {KafkaV2[Subscribe[github-stars]]: {"github-stars":{"0":9,"1":2,"2":7}}}
+Current Available Offsets: {KafkaV2[Subscribe[github-stars]]: {"github-stars":{"0":16,"1":6,"2":14}}}
+
+Current State: ACTIVE
+Thread State: RUNNABLE
+
+Logical Plan:
+~WriteToMicroBatchDataSourceV1 ForeachBatchSink, 4da6cc26-5290-4201-8806-9bc409edabda, [queryName=bot_share, checkpointLocation=/checkpoints/bot_share], Complete
++- ~Project [window#142-T600000ms.start AS window_start#143, window#142-T600000ms.end AS window_end#144, date_format(window#142-T600000ms.start, HH:mm, Some(UTC)) AS window_label#145, total_events#129L, bot_events#130L, (total_events#129L - bot_events#130L) AS human_events#146L, round((cast((bot_events#130L * cast(100 as bigint)) as double) / cast(total_events#129L as double)), 2) AS bot_share_pct#147]
+   +- ~Aggregate [window#142-T600000ms], [window#142-T600000ms, count(1) AS total_events#129L, sum(CASE WHEN is_bot#51 THEN 1 ELSE 0 END) AS bot_events#130L]
+      +- ~Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 60000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 60000000) END) - 0) + 60000000), LongType, TimestampType))) AS window#142-T600000ms, event_id#48, event_type#49, repo#50, is_bot#51, is_star#52, created_at#53, kafka_time#46, event_time#54-T600000ms, actor_type#55]
+         +- ~Filter isnotnull(event_time#54-T600000ms)
+            +- ~EventTimeWatermark b065a156-3ea6-44f5-a622-d8d6c60adf56, event_time#54: timestamp, 10 minutes
+               +- ~Project [event_id#48, event_type#49, repo#50, is_bot#51, is_star#52, created_at#53, kafka_time#46, event_time#54, CASE WHEN is_bot#51 THEN Bot ELSE Human END AS actor_type#55]
+                  +- ~Project [event_id#48, event_type#49, repo#50, is_bot#51, is_star#52, created_at#53, kafka_time#46, coalesce(to_timestamp(created_at#53, Some(yyyy-MM-dd'T'HH:mm:ssX), TimestampType, Some(UTC), false), kafka_time#46) AS event_time#54]
+                     +- ~Filter isnotnull(event_id#48)
+                        +- ~Project [e#47.event_id AS event_id#48, e#47.event_type AS event_type#49, e#47.repo AS repo#50, e#47.is_bot AS is_bot#51, e#47.is_star AS is_star#52, e#47.created_at AS created_at#53, kafka_time#46]
+                           +- ~Project [from_json(StructField(event_id,StringType,true), StructField(event_type,StringType,true), StructField(repo,StringType,true), StructField(is_bot,BooleanType,true), StructField(is_star,BooleanType,true), StructField(created_at,StringType,true), json#45, Some(UTC), false) AS e#47, kafka_time#46]
+                              +- ~Project [cast(value#39 as string) AS json#45, timestamp#43 AS kafka_time#46]
+                                 +- ~StreamingDataSourceV2ScanRelation[key#38, value#39, topic#40, partition#41, offset#42L, timestamp#43, timestampType#44] KafkaTable
+
+09:32:52 ERROR MicroBatchExecution: Query star_rush [id = 4a2896f0-fc4c-44c9-82f0-b4a36a3d8055, runId = 44988ac3-7219-4a9a-834a-d4ed88a7d191] terminated with error
+org.apache.spark.sql.execution.streaming.sources.ForeachBatchUserFuncException: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: Error while sending a command. SQLSTATE: 39000
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:60) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) ~[spark-core_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804) ~[spark-sql-api_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18) ~[scala-library-2.13.17.jar:?]
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347) [spark-sql_2.13-4.1.3.jar:4.1.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18) ~[scala-library-2.13.17.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804) ~[spark-sql-api_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307) [spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230) [spark-sql_2.13-4.1.3.jar:4.1.3]
+Caused by: py4j.Py4JException: Error while sending a command.
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:397) ~[py4j-0.10.9.9.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356) ~[py4j-0.10.9.9.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106) ~[py4j-0.10.9.9.jar:?]
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	... 34 more
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+p0
+call
+ro672
+L2
+e
+
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:255) ~[py4j-0.10.9.9.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384) ~[py4j-0.10.9.9.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356) ~[py4j-0.10.9.9.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106) ~[py4j-0.10.9.9.jar:?]
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	... 34 more
+Caused by: py4j.Py4JException: Received empty command
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:238) ~[py4j-0.10.9.9.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384) ~[py4j-0.10.9.9.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356) ~[py4j-0.10.9.9.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106) ~[py4j-0.10.9.9.jar:?]
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	... 34 more
+09:32:52 ERROR Executor: Exception in task 2.0 in stage 38.0 (TID 60): /tmp/blockmgr-957702d4-7c7a-48f8-984c-d4d1fe3b1c3c/3c/shuffle_8_60_0.index.8931d5b8-5acb-4b09-a5dc-1a5abf8653da (No such file or directory)
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-ae51bf66-55df-4cd8-9ef5-2d57d215c9e3;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.2 in central
+	found org.apache.hadoop#hadoop-client-api;3.4.2 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.1 in central
+:: resolution report :: resolve 3494ms :: artifacts dl 543ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.2 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.2 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-ae51bf66-55df-4cd8-9ef5-2d57d215c9e3
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/86ms)
+
+╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                             GITHUB STAR RUSH & BOT SHARE                                            ║
+╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                     Spark Structured Streaming   |   Kafka -> Spark -> Thrift Server -> Superset                    ║
+║   star window 60 min   |   bot window 1 min   |   mix window 5 min   |   watermark 10 min   |   report every 20 s   ║
+╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+✔ Thrift Server started on port 10000
+✔ 6 streaming queries running. First report in 20 s ...
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #1                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:34:31 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                 LIVE REPORT  #2                                                                                  ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                                  updated 09:34:52 UTC   |   refresh every 20 s                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   36 │      10 │    16 │          8 │    6 │     30 │        16.7 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    3 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    4 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    5 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    7 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 17
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    3 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    4 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    5 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    6 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 16   |   repos with stars = 6
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬────────────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼────────────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/rocket-ui         │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    3 │ filter-sample-bbca7d6d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    4 │ source-e347463d/demo-org/data-tools        │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    5 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    6 │ source-e347463d/demo-org/tiny-lib          │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    7 │ filter-sample-bbca7d6d/demo-org/new-repo   │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+│    8 │ source-e347463d/demo-org/new-repo          │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 8
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:24  │     3 │    1 │      2 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:25  │     6 │    2 │      4 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:26  │     7 │    2 │      5 │        28.6 │ ██████░░░░░░░░░░░░░░ │
+│ 09:27  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:28  │     7 │    0 │      7 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     4 │    0 │      4 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:30  │     3 │    0 │      3 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 36   |   bots = 6   |   humans = 30   |   bot share = 16.7%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │       6 │    60.0 │ ████████████████████ │
+│ duplicate    │       4 │    40.0 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 10
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                 LIVE REPORT  #3                                                                                  ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                                  updated 09:35:12 UTC   |   refresh every 20 s                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   39 │      13 │    17 │         11 │    8 │     31 │        20.5 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    3 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    4 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    5 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    7 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 17
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    3 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    4 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    5 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    7 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 17   |   repos with stars = 7
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬────────────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼────────────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ source-e347463d/demo-org/rocket-ui         │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    3 │ filter-sample-bbca7d6d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    4 │ source-e347463d/demo-org/data-tools        │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    5 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    6 │ source-e347463d/demo-org/tiny-lib          │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    7 │ filter-sample-bbca7d6d/demo-org/new-repo   │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+│    8 │ source-e347463d/demo-org/new-repo          │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+│    9 │ filter-cases-8a1363df/demo/bot             │      1 │          1 │            0 │ 100.0 │ ███░░░░░░░░░░░░░░░░░ │
+│   10 │ filter-cases-8a1363df/demo/push            │      1 │          1 │            0 │ 100.0 │ ███░░░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 11
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:24  │     3 │    1 │      2 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:25  │     6 │    2 │      4 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:26  │     7 │    2 │      5 │        28.6 │ ██████░░░░░░░░░░░░░░ │
+│ 09:27  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:28  │     7 │    0 │      7 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     4 │    0 │      4 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:30  │     3 │    0 │      3 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:32  │     3 │    2 │      1 │        66.7 │ █████████████░░░░░░░ │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 39   |   bots = 8   |   humans = 31   |   bot share = 20.5%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌────────────┬────────┬──────┬───────┬───────┬──┐
+│ EVENT TYPE │ HUMANS │ BOTS │ TOTAL │ BOT % │  │
+├────────────┼────────┼──────┼───────┼───────┼──┤
+│ (no data yet)                                 │
+└────────────┴────────┴──────┴───────┴───────┴──┘
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │       8 │    61.5 │ ████████████████████ │
+│ duplicate    │       5 │    38.5 │ ████████████░░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 13
+
+09:36:31 ERROR Executor: Exception in task 0.0 in stage 28.0 (TID 50)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+09:36:31 ERROR Executor: Exception in task 1.0 in stage 28.0 (TID 51)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-1 could be determined
+09:35:31 ERROR TaskSetManager: Task 0 in stage 28.0 failed 1 times; aborting job
+09:35:31 ERROR MicroBatchExecution: Query event_mix [id = fe247170-ccb4-476a-9028-3645f8d08f54, runId = 55e38527-6608-4cd1-9c00-2a35db712467] terminated with error
+org.apache.spark.sql.execution.streaming.sources.ForeachBatchUserFuncException: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/opt/app/stream_job.py", line 460, in handle_event_mix
+    rows = save_view(batch_df, "event_mix")
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o754.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 28.0 failed 1 times, most recent failure: Lost task 0.0 in stage 28.0 (TID 50) (ea6706970a30 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2561)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+
+ SQLSTATE: 39000
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:60) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) ~[spark-core_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804) ~[spark-sql-api_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18) ~[scala-library-2.13.17.jar:?]
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347) [spark-sql_2.13-4.1.3.jar:4.1.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18) ~[scala-library-2.13.17.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804) ~[spark-sql-api_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307) [spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230) [spark-sql_2.13-4.1.3.jar:4.1.3]
+Caused by: py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/opt/app/stream_job.py", line 460, in handle_event_mix
+    rows = save_view(batch_df, "event_mix")
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o754.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 28.0 failed 1 times, most recent failure: Lost task 0.0 in stage 28.0 (TID 50) (ea6706970a30 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2561)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+
+
+	at py4j.Protocol.getReturnValue(Protocol.java:476) ~[py4j-0.10.9.9.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:108) ~[py4j-0.10.9.9.jar:?]
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56) ~[spark-sql_2.13-4.1.3.jar:4.1.3]
+	... 34 more
+Traceback (most recent call last):
+  File "/opt/app/stream_job.py", line 594, in <module>
+    main()
+  File "/opt/app/stream_job.py", line 590, in main
+    spark.streams.awaitAnyTermination()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 603, in awaitAnyTermination
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+  File "/opt/app/stream_job.py", line 460, in handle_event_mix
+    rows = save_view(batch_df, "event_mix")
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = fe247170-ccb4-476a-9028-3645f8d08f54, runId = 55e38527-6608-4cd1-9c00-2a35db712467] terminated with exception: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/opt/app/stream_job.py", line 460, in handle_event_mix
+    rows = save_view(batch_df, "event_mix")
+  File "/opt/app/stream_job.py", line 334, in save_view
+    rows = batch_df.collect()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o754.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 28.0 failed 1 times, most recent failure: Lost task 0.0 in stage 28.0 (TID 50) (ea6706970a30 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2561)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy64.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition github-stars-2 could be determined
+
+ SQLSTATE: 39000 SQLSTATE: XXKST
+=== Streaming Query ===
+Identifier: event_mix [id = fe247170-ccb4-476a-9028-3645f8d08f54, runId = 55e38527-6608-4cd1-9c00-2a35db712467]
+Current Committed Offsets: {KafkaV2[Subscribe[github-stars]]: {"github-stars":{"0":16,"1":6,"2":14}}}
+Current Available Offsets: {KafkaV2[Subscribe[github-stars]]: {"github-stars":{"0":16,"1":7,"2":16}}}
+
+Current State: ACTIVE
+Thread State: RUNNABLE
+
+Logical Plan:
+~WriteToMicroBatchDataSourceV1 ForeachBatchSink, fe247170-ccb4-476a-9028-3645f8d08f54, [queryName=event_mix, checkpointLocation=/checkpoints/event_mix], Complete
++- ~Project [window#169-T600000ms.start AS window_start#170, event_type#49, actor_type#55, events#158L]
+   +- ~Aggregate [window#169-T600000ms, event_type#49, actor_type#55], [window#169-T600000ms, event_type#49, actor_type#55, count(1) AS events#158L]
+      +- ~Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 300000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 300000000) + 300000000) ELSE ((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 300000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 300000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 300000000) + 300000000) ELSE ((precisetimestampconversion(event_time#54-T600000ms, TimestampType, LongType) - 0) % 300000000) END) - 0) + 300000000), LongType, TimestampType))) AS window#169-T600000ms, event_id#48, event_type#49, repo#50, is_bot#51, is_star#52, created_at#53, kafka_time#46, event_time#54-T600000ms, actor_type#55]
+         +- ~Filter isnotnull(event_time#54-T600000ms)
+            +- ~EventTimeWatermark 587d7618-c5fb-4c4f-94b4-b68461b28091, event_time#54: timestamp, 10 minutes
+               +- ~Project [event_id#48, event_type#49, repo#50, is_bot#51, is_star#52, created_at#53, kafka_time#46, event_time#54, CASE WHEN is_bot#51 THEN Bot ELSE Human END AS actor_type#55]
+                  +- ~Project [event_id#48, event_type#49, repo#50, is_bot#51, is_star#52, created_at#53, kafka_time#46, coalesce(to_timestamp(created_at#53, Some(yyyy-MM-dd'T'HH:mm:ssX), TimestampType, Some(UTC), false), kafka_time#46) AS event_time#54]
+                     +- ~Filter isnotnull(event_id#48)
+                        +- ~Project [e#47.event_id AS event_id#48, e#47.event_type AS event_type#49, e#47.repo AS repo#50, e#47.is_bot AS is_bot#51, e#47.is_star AS is_star#52, e#47.created_at AS created_at#53, kafka_time#46]
+                           +- ~Project [from_json(StructField(event_id,StringType,true), StructField(event_type,StringType,true), StructField(repo,StringType,true), StructField(is_bot,BooleanType,true), StructField(is_star,BooleanType,true), StructField(created_at,StringType,true), json#45, Some(UTC), false) AS e#47, kafka_time#46]
+                              +- ~Project [cast(value#39 as string) AS json#45, timestamp#43 AS kafka_time#46]
+                                 +- ~StreamingDataSourceV2ScanRelation[key#38, value#39, topic#40, partition#41, offset#42L, timestamp#43, timestampType#44] KafkaTable
+
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-0d6d8b4c-a179-4f32-94d6-a57785bb5709;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.2 in central
+	found org.apache.hadoop#hadoop-client-api;3.4.2 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.1 in central
+:: resolution report :: resolve 2751ms :: artifacts dl 540ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.2 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.2 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.1.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-0d6d8b4c-a179-4f32-94d6-a57785bb5709
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/57ms)
+
+╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                             GITHUB STAR RUSH & BOT SHARE                                            ║
+╟─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                     Spark Structured Streaming   |   Kafka -> Spark -> Thrift Server -> Superset                    ║
+║   star window 60 min   |   bot window 1 min   |   mix window 5 min   |   watermark 10 min   |   report every 20 s   ║
+╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+✔ Thrift Server started on port 10000
+✔ 6 streaming queries running. First report in 20 s ...
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #1                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:36:21 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │       0 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │     17 │    0 │    17 │   0.0 │ ████████████████████ │
+│ PushEvent         │      4 │    6 │    10 │  60.0 │ ████████████░░░░░░░░ │
+│ PullRequestEvent  │      2 │    2 │     4 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      2 │    0 │     2 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 39   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌────────┬─────────┬─────────┬──┐
+│ REASON │ RECORDS │ SHARE % │  │
+├────────┼─────────┼─────────┼──┤
+│ (no data yet)                 │
+└────────┴─────────┴─────────┴──┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                         LIVE REPORT  #2                                                          ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                          updated 09:36:31 UTC   |   refresh every 20 s                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│    0 │      18 │     0 │          0 │    0 │      0 │         0.0 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬──────┬───────┬──┐
+│ RANK │ REPO │ STARS │  │
+├──────┼──────┼───────┼──┤
+│ (no data yet)          │
+└──────┴──────┴───────┴──┘
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬──────┬────────┬────────────┬──────────────┬───────┬──┐
+│ RANK │ REPO │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │  │
+├──────┼──────┼────────┼────────────┼──────────────┼───────┼──┤
+│ (no data yet)                                               │
+└──────┴──────┴────────┴────────────┴──────────────┴───────┴──┘
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬──┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │  │
+├────────┼───────┼──────┼────────┼─────────────┼──┤
+│ (no data yet)                                   │
+└────────┴───────┴──────┴────────┴─────────────┴──┘
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │     25 │    0 │    25 │   0.0 │ ████████████████████ │
+│ PushEvent         │      6 │    8 │    14 │  57.1 │ ███████████░░░░░░░░░ │
+│ PullRequestEvent  │      3 │    3 │     6 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 57   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │      11 │    61.1 │ ████████████████████ │
+│ duplicate    │       7 │    38.9 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 18
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                 LIVE REPORT  #3                                                                                  ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                                  updated 09:37:37 UTC   |   refresh every 20 s                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   57 │      18 │    25 │         15 │   11 │     46 │        19.3 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ kafka-daf322c1/demo-org/rocket-ui          │     4 │ ████████████████████ │
+│    3 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    4 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    5 │ kafka-daf322c1/demo-org/data-tools         │     3 │ ███████████████░░░░░ │
+│    6 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    7 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+│    8 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    9 │ kafka-daf322c1/demo-org/tiny-lib           │     1 │ █████░░░░░░░░░░░░░░░ │
+│   10 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 25
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ kafka-daf322c1/demo-org/rocket-ui          │     4 │ ████████████████████ │
+│    3 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    4 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    5 │ kafka-daf322c1/demo-org/data-tools         │     3 │ ███████████████░░░░░ │
+│    6 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    7 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+│    8 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    9 │ kafka-daf322c1/demo-org/tiny-lib           │     1 │ █████░░░░░░░░░░░░░░░ │
+│   10 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 25   |   repos with stars = 10
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬────────────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼────────────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ kafka-daf322c1/demo-org/rocket-ui          │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    3 │ source-e347463d/demo-org/rocket-ui         │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    4 │ filter-sample-bbca7d6d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    5 │ kafka-daf322c1/demo-org/data-tools         │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    6 │ source-e347463d/demo-org/data-tools        │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    7 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    8 │ kafka-daf322c1/demo-org/tiny-lib           │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    9 │ source-e347463d/demo-org/tiny-lib          │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│   10 │ filter-sample-bbca7d6d/demo-org/new-repo   │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 15
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:25  │     6 │    2 │      4 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:26  │     7 │    2 │      5 │        28.6 │ ██████░░░░░░░░░░░░░░ │
+│ 09:27  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:28  │     7 │    0 │      7 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     7 │    1 │      6 │        14.3 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:30  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:31  │     4 │    1 │      3 │        25.0 │ █████░░░░░░░░░░░░░░░ │
+│ 09:32  │     6 │    2 │      4 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:33  │     4 │    0 │      4 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:34  │     1 │    0 │      1 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 57   |   bots = 11   |   humans = 46   |   bot share = 19.3%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │     25 │    0 │    25 │   0.0 │ ████████████████████ │
+│ PushEvent         │      6 │    8 │    14 │  57.1 │ ███████████░░░░░░░░░ │
+│ PullRequestEvent  │      3 │    3 │     6 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 57   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │      11 │    61.1 │ ████████████████████ │
+│ duplicate    │       7 │    38.9 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 18
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                 LIVE REPORT  #4                                                                                  ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                                  updated 09:38:22 UTC   |   refresh every 20 s                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   57 │      23 │    33 │         15 │   11 │     46 │        19.3 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    2 │ kafka-daf322c1/demo-org/rocket-ui          │     4 │ ████████████████████ │
+│    3 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    4 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    5 │ kafka-daf322c1/demo-org/data-tools         │     3 │ ███████████████░░░░░ │
+│    6 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    7 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+│    8 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │     1 │ █████░░░░░░░░░░░░░░░ │
+│    9 │ kafka-daf322c1/demo-org/tiny-lib           │     1 │ █████░░░░░░░░░░░░░░░ │
+│   10 │ source-e347463d/demo-org/tiny-lib          │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 25
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ end-to-end-38e032f1/demo-org/rocket-ui     │     4 │ ████████████████████ │
+│    2 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    3 │ kafka-daf322c1/demo-org/rocket-ui          │     4 │ ████████████████████ │
+│    4 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    5 │ end-to-end-38e032f1/demo-org/data-tools    │     3 │ ███████████████░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    7 │ kafka-daf322c1/demo-org/data-tools         │     3 │ ███████████████░░░░░ │
+│    8 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    9 │ end-to-end-38e032f1/demo-org/tiny-lib      │     1 │ █████░░░░░░░░░░░░░░░ │
+│   10 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 33   |   repos with stars = 13
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬────────────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼────────────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ kafka-daf322c1/demo-org/rocket-ui          │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    3 │ source-e347463d/demo-org/rocket-ui         │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    4 │ filter-sample-bbca7d6d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    5 │ kafka-daf322c1/demo-org/data-tools         │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    6 │ source-e347463d/demo-org/data-tools        │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    7 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    8 │ kafka-daf322c1/demo-org/tiny-lib           │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│    9 │ source-e347463d/demo-org/tiny-lib          │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│   10 │ filter-sample-bbca7d6d/demo-org/new-repo   │      2 │          0 │            2 │   0.0 │ ██████░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 15
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:25  │     6 │    2 │      4 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:26  │     7 │    2 │      5 │        28.6 │ ██████░░░░░░░░░░░░░░ │
+│ 09:27  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:28  │     7 │    0 │      7 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     7 │    1 │      6 │        14.3 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:30  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:31  │     4 │    1 │      3 │        25.0 │ █████░░░░░░░░░░░░░░░ │
+│ 09:32  │     6 │    2 │      4 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:33  │     4 │    0 │      4 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:34  │     1 │    0 │      1 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 57   |   bots = 11   |   humans = 46   |   bot share = 19.3%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │     25 │    0 │    25 │   0.0 │ ████████████████████ │
+│ PushEvent         │      6 │    8 │    14 │  57.1 │ ███████████░░░░░░░░░ │
+│ PullRequestEvent  │      3 │    3 │     6 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      3 │    0 │     3 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 57   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │      14 │    60.9 │ ████████████████████ │
+│ duplicate    │       9 │    39.1 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 23
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                 LIVE REPORT  #5                                                                                  ║
+╟──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╢
+║                                                                  updated 09:38:43 UTC   |   refresh every 20 s                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+■ OVERVIEW  |  totals since the job started
+┌──────┬─────────┬───────┬────────────┬──────┬────────┬─────────────┐
+│ KEPT │ DROPPED │ STARS │ REPOS SEEN │ BOTS │ HUMANS │ BOT SHARE % │
+├──────┼─────────┼───────┼────────────┼──────┼────────┼─────────────┤
+│   75 │      23 │    33 │         19 │   14 │     61 │        18.7 │
+└──────┴─────────┴───────┴────────────┴──────┴────────┴─────────────┘
+
+■ 1/6  STAR RUSH  |  top 10 repos  |  last 60 min
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ end-to-end-38e032f1/demo-org/rocket-ui     │     4 │ ████████████████████ │
+│    2 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    3 │ kafka-daf322c1/demo-org/rocket-ui          │     4 │ ████████████████████ │
+│    4 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    5 │ end-to-end-38e032f1/demo-org/data-tools    │     3 │ ███████████████░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    7 │ kafka-daf322c1/demo-org/data-tools         │     3 │ ███████████████░░░░░ │
+│    8 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    9 │ end-to-end-38e032f1/demo-org/tiny-lib      │     1 │ █████░░░░░░░░░░░░░░░ │
+│   10 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ stars in window = 33
+
+■ 2/6  STAR LEADERBOARD  |  top 10 repos  |  all time since start
+┌──────┬────────────────────────────────────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ STARS │                                    │
+├──────┼────────────────────────────────────────────┼───────┼────────────────────────────────────┤
+│    1 │ end-to-end-38e032f1/demo-org/rocket-ui     │     4 │ ████████████████████ │
+│    2 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │     4 │ ████████████████████ │
+│    3 │ kafka-daf322c1/demo-org/rocket-ui          │     4 │ ████████████████████ │
+│    4 │ source-e347463d/demo-org/rocket-ui         │     4 │ ████████████████████ │
+│    5 │ end-to-end-38e032f1/demo-org/data-tools    │     3 │ ███████████████░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/data-tools │     3 │ ███████████████░░░░░ │
+│    7 │ kafka-daf322c1/demo-org/data-tools         │     3 │ ███████████████░░░░░ │
+│    8 │ source-e347463d/demo-org/data-tools        │     3 │ ███████████████░░░░░ │
+│    9 │ end-to-end-38e032f1/demo-org/tiny-lib      │     1 │ █████░░░░░░░░░░░░░░░ │
+│   10 │ filter-cases-8a1363df/demo/star            │     1 │ █████░░░░░░░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴───────┴────────────────────────────────────┘
+  Σ total stars = 33   |   repos with stars = 13
+
+■ 3/6  HOT REPOSITORIES  |  top 10 by activity  |  all time since start
+┌──────┬────────────────────────────────────────────┬────────┬────────────┬──────────────┬───────┬────────────────────────────────────┐
+│ RANK │ REPO                                       │ EVENTS │ BOT EVENTS │ HUMAN EVENTS │ BOT % │                                    │
+├──────┼────────────────────────────────────────────┼────────┼────────────┼──────────────┼───────┼────────────────────────────────────┤
+│    1 │ end-to-end-38e032f1/demo-org/rocket-ui     │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    2 │ filter-sample-bbca7d6d/demo-org/rocket-ui  │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    3 │ kafka-daf322c1/demo-org/rocket-ui          │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    4 │ source-e347463d/demo-org/rocket-ui         │      7 │          1 │            6 │  14.3 │ ████████████████████ │
+│    5 │ end-to-end-38e032f1/demo-org/data-tools    │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    6 │ filter-sample-bbca7d6d/demo-org/data-tools │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    7 │ kafka-daf322c1/demo-org/data-tools         │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    8 │ source-e347463d/demo-org/data-tools        │      5 │          2 │            3 │  40.0 │ ██████████████░░░░░░ │
+│    9 │ end-to-end-38e032f1/demo-org/tiny-lib      │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+│   10 │ filter-sample-bbca7d6d/demo-org/tiny-lib   │      4 │          0 │            4 │   0.0 │ ███████████░░░░░░░░░ │
+└──────┴────────────────────────────────────────────┴────────┴────────────┴──────────────┴───────┴────────────────────────────────────┘
+  Σ different repos seen = 19
+
+■ 4/6  BOT SHARE PER MINUTE  |  last 10 minutes
+┌────────┬───────┬──────┬────────┬─────────────┬────────────────────────────────────┐
+│ MINUTE │ TOTAL │ BOTS │ HUMANS │ BOT SHARE % │                                    │
+├────────┼───────┼──────┼────────┼─────────────┼────────────────────────────────────┤
+│ 09:27  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:28  │     7 │    0 │      7 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:29  │     7 │    1 │      6 │        14.3 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:30  │     6 │    1 │      5 │        16.7 │ ███░░░░░░░░░░░░░░░░░ │
+│ 09:31  │     7 │    2 │      5 │        28.6 │ ██████░░░░░░░░░░░░░░ │
+│ 09:32  │     9 │    3 │      6 │        33.3 │ ███████░░░░░░░░░░░░░ │
+│ 09:33  │     8 │    1 │      7 │        12.5 │ ██░░░░░░░░░░░░░░░░░░ │
+│ 09:34  │     4 │    0 │      4 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:35  │     4 │    0 │      4 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+│ 09:36  │     1 │    0 │      1 │         0.0 │ ░░░░░░░░░░░░░░░░░░░░      │
+└────────┴───────┴──────┴────────┴─────────────┴────────────────────────────────────┘
+  Σ kept = 75   |   bots = 14   |   humans = 61   |   bot share = 18.7%
+
+■ 5/6  EVENT TYPES  |  humans vs bots
+┌───────────────────┬────────┬──────┬───────┬───────┬────────────────────────────────────┐
+│ EVENT TYPE        │ HUMANS │ BOTS │ TOTAL │ BOT % │                                    │
+├───────────────────┼────────┼──────┼───────┼───────┼────────────────────────────────────┤
+│ WatchEvent        │     33 │    0 │    33 │   0.0 │ ████████████████████ │
+│ PushEvent         │      8 │   10 │    18 │  55.6 │ ███████████░░░░░░░░░ │
+│ PullRequestEvent  │      4 │    4 │     8 │  50.0 │ █████░░░░░░░░░░░░░░░ │
+│ CreateEvent       │      4 │    0 │     4 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ ForkEvent         │      4 │    0 │     4 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssueCommentEvent │      4 │    0 │     4 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+│ IssuesEvent       │      4 │    0 │     4 │   0.0 │ ██░░░░░░░░░░░░░░░░░░ │
+└───────────────────┴────────┴──────┴───────┴───────┴────────────────────────────────────┘
+  Σ all events = 75   |   event types = 7
+
+■ 6/6  DATA QUALITY  |  records dropped by NiFi
+┌──────────────┬─────────┬─────────┬────────────────────────────────────┐
+│ REASON       │ RECORDS │ SHARE % │                                    │
+├──────────────┼─────────┼─────────┼────────────────────────────────────┤
+│ not_relevant │      14 │    60.9 │ ████████████████████ │
+│ duplicate    │       9 │    39.1 │ █████████████░░░░░░░ │
+└──────────────┴─────────┴─────────┴────────────────────────────────────┘
+  Σ dropped total = 23
+

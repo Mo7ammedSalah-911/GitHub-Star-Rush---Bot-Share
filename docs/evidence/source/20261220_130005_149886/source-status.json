@@ -1,0 +1,42 @@
+{
+  "processorStatus": {
+    "groupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+    "id": "92c2ee92-01a2-1000-670e-34ac55249b2b",
+    "name": "1b. Read saved file (fallback)",
+    "runStatus": "Running",
+    "statsLastRefreshed": "12:59:01 UTC",
+    "aggregateSnapshot": {
+      "id": "92c2ee92-01a2-1000-670e-34ac55249b2b",
+      "groupId": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+      "name": "1b. Read saved file (fallback)",
+      "type": "GetFile",
+      "runStatus": "Running",
+      "executionNode": "ALL",
+      "bytesRead": 10772,
+      "bytesWritten": 10772,
+      "read": "10.52 KB",
+      "written": "10.52 KB",
+      "flowFilesIn": 0,
+      "bytesIn": 0,
+      "input": "0 (0 bytes)",
+      "flowFilesOut": 2,
+      "bytesOut": 10772,
+      "output": "2 (10.52 KB)",
+      "taskCount": 33,
+      "tasksDurationNanos": 1037716617,
+      "tasks": "33",
+      "tasksDuration": "00:00:01.037",
+      "activeThreadCount": 0,
+      "terminatedThreadCount": 0,
+      "processingPerformanceStatus": {
+        "identifier": "92c2dac1-01a2-1000-bb12-3aceff76ad3c",
+        "cpuDuration": 0,
+        "contentReadDuration": 0,
+        "contentWriteDuration": 0,
+        "sessionCommitDuration": 0,
+        "garbageCollectionDuration": 0
+      }
+    }
+  },
+  "canRead": true
+}

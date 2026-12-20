@@ -1,0 +1,30 @@
+{
+  "expected": {
+    "kept": 18,
+    "dropped": 5,
+    "stars": 8,
+    "bots": 3,
+    "humans": 15,
+    "bot_share_pct": 16.7
+  },
+  "before_views": {
+    "kept": 57,
+    "bots": 11,
+    "humans": 46,
+    "stars": 25,
+    "dropped": 18
+  },
+  "after_views": {
+    "kept": 75,
+    "bots": 14,
+    "humans": 61,
+    "stars": 33,
+    "dropped": 23
+  },
+  "csv_totals": {
+    "kept": 75,
+    "dropped": 23
+  },
+  "fixture_prefix": "end-to-end-38e032f1",
+  "event_count": 23
+}

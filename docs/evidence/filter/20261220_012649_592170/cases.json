@@ -1,0 +1,80 @@
+[
+  {
+    "name": "star",
+    "id": "f1",
+    "type": "WatchEvent",
+    "repo": {
+      "name": "demo/star"
+    },
+    "actor": {
+      "login": "user"
+    },
+    "created_at": "2026-12-03T10:00:00Z",
+    "expected": "kept"
+  },
+  {
+    "name": "push",
+    "id": "f2",
+    "type": "PushEvent",
+    "repo": {
+      "name": "demo/push"
+    },
+    "actor": {
+      "login": "fixture-bot[bot]"
+    },
+    "created_at": "2026-12-03T10:00:01Z",
+    "expected": "kept"
+  },
+  {
+    "name": "member",
+    "id": "f3",
+    "type": "MemberEvent",
+    "repo": {
+      "name": "demo/member"
+    },
+    "actor": {
+      "login": "user"
+    },
+    "created_at": "2026-12-03T10:00:02Z",
+    "expected": "not_relevant"
+  },
+  {
+    "name": "empty repo",
+    "id": "f4",
+    "type": "PushEvent",
+    "repo": {
+      "name": ""
+    },
+    "actor": {
+      "login": "user"
+    },
+    "created_at": "2026-12-03T10:00:03Z",
+    "expected": "not_relevant"
+  },
+  {
+    "name": "duplicate id",
+    "id": "f1",
+    "type": "WatchEvent",
+    "repo": {
+      "name": "demo/duplicate"
+    },
+    "actor": {
+      "login": "user"
+    },
+    "created_at": "2026-12-03T10:00:04Z",
+    "expected": "duplicate"
+  },
+  {
+    "name": "bot login",
+    "id": "f5",
+    "type": "PushEvent",
+    "repo": {
+      "name": "demo/bot"
+    },
+    "actor": {
+      "login": "Renovate[bot]"
+    },
+    "created_at": "2026-12-03T10:00:05Z",
+    "expected": "kept_bot"
+  }
+]
