@@ -1,23 +1,27 @@
 #!/usr/bin/env bash
 # =============================================================================
-# start_all.sh - starts the whole GitHub Star Rush project from zero.
+# start_all.sh - starts the whole GitHub Star Rush project while preserving data.
 #
 #   NiFi -> Kafka -> Spark Streaming -> Spark Thrift Server -> Superset
 #
 # Usage (from the project root, the folder that has docker-compose.yml):
-#   bash start_all.sh            # clean start (deletes old Kafka/NiFi/Spark state)
-#   bash start_all.sh --keep     # start again but KEEP the old data
+#   bash start_all.sh            # start/reconcile services and KEEP existing data
+#   bash start_all.sh --keep     # same safe behavior, stated explicitly
+#   bash start_all.sh --clean    # destructive reset; requires typing YES
 #   bash start_all.sh --no-logs  # do not follow the Spark console at the end
 # =============================================================================
 set -u
+export MSYS_NO_PATHCONV=1
 
-CLEAN=1
+CLEAN=0
 FOLLOW_LOGS=1
 for arg in "$@"; do
   case "$arg" in
     --keep)    CLEAN=0 ;;
+    --clean)   CLEAN=1 ;;
     --no-logs) FOLLOW_LOGS=0 ;;
     -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    *) echo "Unknown option: $arg"; exit 2 ;;
   esac
 done
 
@@ -35,8 +39,35 @@ fail() { echo -e "${R}  ✘ $1${N}"; exit 1; }
 # Always work from the folder where this script lives
 cd "$(dirname "$0")" || exit 1
 
+if [ "$CLEAN" -eq 1 ]; then
+  cat <<'NOTICE'
+WARNING: --clean will delete project state:
+  Docker volumes: github-star-rush_kafka-data, github-star-rush_nifi-conf,
+    github-star-rush_nifi-state, github-star-rush_nifi-flowfile,
+    github-star-rush_nifi-content, github-star-rush_nifi-provenance,
+    github-star-rush_nifi-database, github-star-rush_superset-home
+    and anonymous volumes attached to project containers.
+  Host-generated contents of checkpoints/ (except .gitkeep and
+    archive-kafka-recreated-20261220/), data/nifi_out/kept/,
+    data/nifi_out/dropped/, data/kafka_out/, and data/output/
+    (except .gitkeep and archive-kafka-recreated-20261220/).
+  Project containers will be stopped and removed.
+data/recorded/, docs/evidence/, and both protected archive folders are kept.
+NOTICE
+  read -r -p 'Type YES to continue with this destructive reset: ' confirmation
+  if [ "$confirmation" != "YES" ]; then
+    echo "Clean cancelled; no project state was changed."
+    exit 2
+  fi
+fi
+
 # ---------- 1. checks ----------
 step "1/7  Checking requirements"
+if [ ! -f .env ]; then
+  [ -f .env.example ] || fail ".env.example not found."
+  cp .env.example .env || fail "Could not create .env from .env.example."
+  ok "Created .env from .env.example"
+fi
 command -v docker >/dev/null 2>&1 || fail "Docker is not installed."
 docker info >/dev/null 2>&1       || fail "Docker is not running. Start Docker Desktop first."
 if docker compose version >/dev/null 2>&1; then
@@ -63,22 +94,21 @@ if ! grep -q 'data/recorded' docker-compose.yml; then
 fi
 
 # ---------- 2. folders ----------
-step "2/7  Preparing folders"
+step "2/7  Preparing folders without touching stored files"
 mkdir -p data/input data/recorded data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output checkpoints nifi/flow-export
-chmod -R 777 data checkpoints nifi/flow-export 2>/dev/null || warn "chmod needs sudo here (run: sudo chmod -R 777 data checkpoints nifi/flow-export)"
+chmod 777 data data/input data/recorded data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output checkpoints nifi/flow-export 2>/dev/null || warn "Could not update folder permissions; check Docker bind-mount access."
 ok "data/input  data/recorded  data/nifi_out  data/kafka_out  data/output  checkpoints  nifi/flow-export"
 
-# ---------- 3. clean ----------
-step "3/7  Stopping old containers"
+# ---------- 3. optional clean ----------
+step "3/7  Preserving existing containers and data by default"
 if [ "$CLEAN" -eq 1 ]; then
   $DC down -v --remove-orphans
-  ok "Old containers and volumes removed (clean start)"
-  rm -rf checkpoints/* 2>/dev/null
-  find data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output -mindepth 1 -not -name .gitkeep -delete 2>/dev/null || true
-  ok "Old Spark checkpoints removed"
+  find checkpoints -mindepth 1 -maxdepth 1 ! -name .gitkeep ! -name archive-kafka-recreated-20261220 -exec rm -rf -- {} +
+  find data/nifi_out/kept data/nifi_out/dropped data/kafka_out -mindepth 1 -maxdepth 1 ! -name .gitkeep -exec rm -rf -- {} +
+  find data/output -mindepth 1 -maxdepth 1 ! -name .gitkeep ! -name archive-kafka-recreated-20261220 -exec rm -rf -- {} +
+  ok "Confirmed clean reset completed; protected archives were kept"
 else
-  $DC down --remove-orphans
-  ok "Containers stopped (data kept)"
+  ok "No containers, volumes, checkpoints, or generated data will be removed"
 fi
 
 # ---------- 4. build and start ----------
@@ -108,38 +138,6 @@ else
   warn "NiFi flow is not ready yet. Check:  $DC logs nifi-deployer | tail -30"
 fi
 
-PY=""
-for cand in python3 python py; do
-  if command -v "$cand" >/dev/null 2>&1 && "$cand" -c "import sys" >/dev/null 2>&1; then PY="$cand"; break; fi
-done
-
-N_PROC=""
-if [ -n "$PY" ]; then
-  GID=$(curl -s http://localhost:8080/nifi-api/flow/process-groups/root 2>/dev/null | "$PY" -c "
-import sys, json
-try:
-    d = json.load(sys.stdin)['processGroupFlow']['flow']['processGroups']
-    print(d[0]['id'] if d else '')
-except Exception:
-    print('')" 2>/dev/null)
-  if [ -n "${GID:-}" ]; then
-    N_PROC=$(curl -s "http://localhost:8080/nifi-api/process-groups/${GID}/processors" 2>/dev/null | "$PY" -c "
-import sys, json
-try:
-    print(len(json.load(sys.stdin)['processors']))
-except Exception:
-    print('')" 2>/dev/null)
-  fi
-fi
-if [ -n "$N_PROC" ]; then
-  ok "NiFi processors inside the group 'GitHub Star Rush': ${N_PROC} (expected 17)"
-  if [ "$N_PROC" != "17" ]; then
-    warn "The flow is an older version. For the newest flow run a clean start:  bash start_all.sh"
-  fi
-else
-  warn "Could not count the NiFi processors from here (this is only a check). Open NiFi and double-click the group 'GitHub Star Rush'."
-fi
-
 # ---------- 6. Spark + Superset ----------
 step "6/7  Waiting for Spark"
 if wait_for_log spark "streaming queries running" 300; then
@@ -161,7 +159,7 @@ $DC ps
 echo
 echo -e "${G}=====================  READY  =====================${N}"
 echo "  NiFi      : http://localhost:8080/nifi"
-echo "  Superset  : http://localhost:8088/superset/dashboard/github-star-rush/   (admin / admin)"
+echo "  Superset  : http://localhost:8088/superset/dashboard/github-star-rush/   (credentials in .env)"
 echo "  Spark UI  : http://localhost:4040"
 echo
 echo

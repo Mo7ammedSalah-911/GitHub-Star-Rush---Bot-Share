@@ -16,10 +16,13 @@ services:
   # ------------------------------------------------------------------
   kafka:
     image: apache/kafka:${KAFKA_VERSION}
-    container_name: gsr-kafka
+    container_name: kafka
+    hostname: kafka
     ports:
       - "9092:9092"
     environment:
+      CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
       KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092,CONTROLLER://:9093
@@ -28,6 +31,9 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_BROKER_HEARTBEAT_INTERVAL_MS: 10000
+      KAFKA_CONTROLLER_QUORUM_REQUEST_TIMEOUT_MS: 30000
+      KAFKA_BROKER_SESSION_TIMEOUT_MS: 60000
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
@@ -36,12 +42,12 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
     healthcheck:
-      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list > /dev/null 2>&1"]
-      interval: 10s
-      timeout: 10s
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 20s
       retries: 15
 
-  # Creates the two topics once, then stops.
+  # Creates the two topics and stays healthy for dependent services.
   # "tr -d '\r'" removes Windows line endings, so the script also works
   # when Git on Windows saved it with CRLF.
   kafka-init:
@@ -56,7 +62,13 @@ services:
       DROPPED_TOPIC: ${KAFKA_DROPPED_TOPIC}
     volumes:
       - ./kafka/create_topics.sh:/scripts/create_topics.sh:ro
-    entrypoint: ["sh", "-c", "tr -d '\\r' < /scripts/create_topics.sh > /tmp/create_topics.sh && sh /tmp/create_topics.sh"]
+    entrypoint: ["sh", "-c", "tr -d '\\r' < /scripts/create_topics.sh > /tmp/create_topics.sh && sh /tmp/create_topics.sh && touch /tmp/topics-ready && tail -f /dev/null"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/topics-ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
     restart: "no"
 
   # Web page to look inside Kafka (topics and messages)  ->  http://localhost:8081
@@ -77,12 +89,16 @@ services:
   # ------------------------------------------------------------------
   nifi:
     image: apache/nifi:${NIFI_VERSION}
-    container_name: gsr-nifi
+    container_name: nifi
     hostname: nifi
+    depends_on:
+      kafka-init:
+        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
       NIFI_WEB_HTTP_PORT: 8080
+      NIFI_WEB_HTTP_HOST: 0.0.0.0
       NIFI_WEB_PROXY_HOST: "localhost:8080,nifi:8080"
       NIFI_JVM_HEAP_INIT: 1g
       NIFI_JVM_HEAP_MAX: 2g
@@ -98,11 +114,11 @@ services:
       - nifi-provenance:/opt/nifi/nifi-current/provenance_repository
       - nifi-database:/opt/nifi/nifi-current/database_repository
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://nifi:8080/nifi-api/flow/about > /dev/null"]
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/nifi-api/flow/about > /dev/null 2>&1"]
       interval: 15s
       timeout: 10s
       retries: 40
-      start_period: 90s
+      start_period: 5m
 
   # Builds the NiFi flow automatically, then stops
   nifi-deployer:
@@ -112,8 +128,12 @@ services:
       nifi:
         condition: service_healthy
       kafka-init:
-        condition: service_completed_successfully
-    env_file: .env
+        condition: service_healthy
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
     environment:
       NIFI_API: http://nifi:8080/nifi-api
       KAFKA_BOOTSTRAP: kafka:29092
@@ -121,29 +141,52 @@ services:
     volumes:
       - ./nifi/deploy_flow.py:/app/deploy_flow.py:ro
       - ./nifi/flow-export:/export
-    command: ["sh", "-c", "pip install --no-cache-dir -q requests && python /app/deploy_flow.py"]
+    command: ["sh", "-c", "pip install --no-cache-dir -q requests && python /app/deploy_flow.py && touch /tmp/flow-ready && tail -f /dev/null"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/flow-ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
     restart: "no"
 
   # ------------------------------------------------------------------
-  # SPARK (local[*] mode, version comes from .env)
+  # SPARK (local[2] mode, version comes from .env)
   #   Spark UI      ->  http://localhost:4040
   #   Thrift Server ->  localhost:10000   (Superset connects here)
   # ------------------------------------------------------------------
   spark:
     image: apache/spark:${SPARK_VERSION}-scala${SCALA_VERSION}-java21-python3-ubuntu
-    container_name: gsr-spark
+    container_name: spark
     user: root
     depends_on:
       kafka-init:
-        condition: service_completed_successfully
-    env_file: .env
+        condition: service_healthy
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
     environment:
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-github-stars}
+      KAFKA_DROPPED_TOPIC: ${KAFKA_DROPPED_TOPIC:-github-dropped}
       KAFKA_BOOTSTRAP: kafka:29092
       PYTHONUNBUFFERED: "1"
       TZ: UTC
     ports:
       - "4040:4040"
       - "10000:10000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          /opt/spark/bin/beeline
+          -n 'test'
+          -u 'jdbc:hive2://localhost:10000/default;auth=noSasl'
+          -e 'SELECT 1' 2>&1 | grep -q '1'
+      interval: 15s
+      timeout: 15s
+      retries: 30
+      start_period: 90s
     volumes:
       - ./spark/app:/opt/app:ro            # our code
       - ./tests:/opt/tests:ro
@@ -159,10 +202,11 @@ services:
       - >
         set -o pipefail;
         mkdir -p /data/output &&
-        /opt/spark/bin/spark-submit --master "local[*]"
+        /opt/spark/bin/spark-submit --master "local[2]"
         --driver-java-options "-Dlog4j2.configurationFile=file:/opt/app/log4j2.properties"
         --conf spark.jars.ivy=/tmp/ivy
         --conf spark.ui.showConsoleProgress=false
+        --conf spark.sql.shuffle.partitions=2
         --conf "spark.driver.extraClassPath=/tmp/ivy/jars/org.apache.spark_spark-sql-kafka-0-10_${SCALA_VERSION}-${SPARK_VERSION}.jar:/tmp/ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_${SCALA_VERSION}-${SPARK_VERSION}.jar:/tmp/ivy/jars/*"
         --conf "spark.executor.extraClassPath=/tmp/ivy/jars/org.apache.spark_spark-sql-kafka-0-10_${SCALA_VERSION}-${SPARK_VERSION}.jar:/tmp/ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_${SCALA_VERSION}-${SPARK_VERSION}.jar:/tmp/ivy/jars/*"
         --packages org.apache.spark:spark-sql-kafka-0-10_${SCALA_VERSION}:${SPARK_VERSION}
@@ -170,7 +214,7 @@ services:
         /opt/app/stream_job.py 2>&1
         | grep --line-buffered -a -E '.*'
         | tee >(sed -u -r 's/\x1B\[[0-9;]*[mK]//g' >> /data/output/spark_console.log)
-    restart: on-failure
+    restart: unless-stopped
 
   # ------------------------------------------------------------------
   # SUPERSET  ->  http://localhost:8088   (admin / admin)
@@ -181,8 +225,12 @@ services:
       args:
         SUPERSET_VERSION: ${SUPERSET_VERSION}
     image: gsr-superset:${SUPERSET_VERSION}
-    container_name: gsr-superset
-    env_file: .env
+    container_name: superset
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
     ports:
       - "8088:8088"
     volumes:
@@ -203,14 +251,119 @@ services:
     depends_on:
       superset:
         condition: service_healthy
-    env_file: .env
+      spark:
+        condition: service_healthy
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
     environment:
       SUPERSET_URL: http://superset:8088
       SPARK_HOST: spark
     volumes:
       - ./superset/create_dashboard.py:/app/create_dashboard.py:ro
-    command: ["python", "/app/create_dashboard.py"]
-    restart: "no"
+    command: ["sh", "-c", "python /app/create_dashboard.py && touch /tmp/dashboard-ready && tail -f /dev/null"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/dashboard-ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 240s
+
+  # Test images are opt-in and never start with the regular project stack.
+  tests-unit:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: tests/Dockerfile.unit
+      args:
+        SPARK_VERSION: ${SPARK_VERSION:-4.1.3}
+        SCALA_VERSION: ${SCALA_VERSION:-2.13}
+    container_name: gsr-tests-unit
+    working_dir: /opt/repo
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: kafka:29092
+      THRIFT_HOST: spark
+      THRIFT_PORT: ${THRIFT_PORT:-10000}
+      THRIFT_TEST_HOST: 127.0.0.1
+      PYTHONPATH: /opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.9-src.zip
+      PYTHONPYCACHEPREFIX: /tmp/pycache
+      PYTEST_ADDOPTS: -o cache_dir=/tmp/pytest-cache
+      PYSPARK_PYTHON: python
+      SPARK_LOCAL_IP: 127.0.0.1
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+    volumes:
+      - ./:/opt/repo:ro
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          size: 1073741824
+    depends_on:
+      spark:
+        condition: service_healthy
+    command: ["python", "-m", "pytest", "-q", "/opt/repo/tests", "--ignore=/opt/repo/tests/course"]
+
+  tests-course:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: tests/Dockerfile.course
+    image: gsr-tests-course
+    container_name: gsr-tests-course
+    working_dir: /opt/repo
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env
+        required: false
+    environment:
+      NIFI_URL: http://nifi:8080/nifi-api
+      KAFKA_BOOTSTRAP: kafka:29092
+      THRIFT_HOST: spark
+      THRIFT_PORT: ${THRIFT_PORT:-10000}
+      SUPERSET_URL: http://superset:8088
+      DOCKER_HOST: unix:///var/run/docker.sock
+      DOCKER_CLI_HINTS: "false"
+      PYTEST_ADDOPTS: -o cache_dir=/tmp/pytest-cache
+    volumes:
+      - ./:/opt/repo:ro
+      - ./data:/opt/repo/data
+      - ./checkpoints:/opt/repo/checkpoints
+      - ./docs/evidence:/opt/repo/docs/evidence
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      kafka:
+        condition: service_healthy
+      nifi:
+        condition: service_healthy
+      nifi-deployer:
+        condition: service_healthy
+      spark:
+        condition: service_healthy
+    command: ["bash", "/opt/repo/tests/course/run_all.sh"]
+
+  tools:
+    profiles: ["tools"]
+    build:
+      context: ./scripts
+      dockerfile: Dockerfile.tools
+    image: gsr-tools:local
+    working_dir: /opt/scripts
+    environment:
+      KAFKA_BOOTSTRAP: kafka:29092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-github-stars}
+      KAFKA_DROPPED_TOPIC: ${KAFKA_DROPPED_TOPIC:-github-dropped}
+      EVENT_ALLOWLIST: ${EVENT_ALLOWLIST:-WatchEvent,PushEvent,PullRequestEvent,IssuesEvent,IssueCommentEvent,ForkEvent,CreateEvent,PullRequestReviewEvent}
+    volumes:
+      - ./scripts:/opt/scripts:ro
+    stdin_open: true
+    tty: true
 
 volumes:
   kafka-data:

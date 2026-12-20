@@ -6,20 +6,22 @@ Only the commands and the steps. Run everything from the project root (the folde
 
 - Docker Desktop (or Docker Engine) running, with `docker compose`
 - About 8 GB of free RAM
-- Internet access (NiFi reads the GitHub API)
+- Internet access for the first image build; live GitHub polling is optional
 - On Windows: use WSL or Git Bash
 
 ## Option 1 - one command (recommended)
 
 ```bash
-bash start_all.sh
+cp .env.example .env
+bash start_all.sh --keep
 ```
 
-It prepares the folders, cleans the old run, builds and starts everything, waits for NiFi, Spark and Superset, and shows the Spark report at the end.
+It prepares folders and starts the services without deleting existing data, volumes, or checkpoints. It waits for NiFi, Spark and Superset, then follows the Spark report.
 
 | Option | Meaning |
 |---|---|
-| `bash start_all.sh --keep` | Start again and keep the old data |
+| `bash start_all.sh --keep` | Explicitly preserve existing state (the default) |
+| `bash start_all.sh --clean` | Show deletion targets and require typing `YES` before a destructive reset |
 | `bash start_all.sh --no-logs` | Do not follow the Spark console at the end |
 
 ## Option 2 - step by step
@@ -27,16 +29,12 @@ It prepares the folders, cleans the old run, builds and starts everything, waits
 ```bash
 # 1. prepare folders
 mkdir -p data/input data/recorded data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output checkpoints nifi/flow-export
-chmod -R 777 data checkpoints nifi/flow-export
+chmod 777 data data/input data/recorded data/nifi_out/kept data/nifi_out/dropped data/kafka_out data/output checkpoints nifi/flow-export
 
-# 2. clean the old run (deletes Kafka, NiFi, Spark state)
-docker compose down -v
-rm -rf checkpoints/*
-
-# 3. build and start everything
+# 2. build and start everything without removing existing state
 docker compose up -d --build
 
-# 4. watch the Spark console (first report after about 20 seconds)
+# 3. watch the Spark console (first report after about 20 seconds)
 docker compose logs -f --tail=0 spark
 ```
 
@@ -76,7 +74,7 @@ docker compose ps                         # status of all services
 | Spark code or `.env` | `docker compose up -d spark` |
 | `superset_config.py` | `docker compose up -d --build superset` then the next line |
 | `create_dashboard.py` | `docker compose run --rm superset-setup` |
-| `deploy_flow.py` (NiFi flow) | `docker compose down -v` then `docker compose up -d --build` |
+| `deploy_flow.py` (NiFi flow) | Use the documented flow deployment procedure; do not remove volumes or checkpoints as a routine restart |
 
 ## Replay saved GitHub data
 
@@ -88,16 +86,15 @@ cp data/recorded/*.json data/input/
 ## Send input or export Kafka
 
 ```bash
-python3 scripts/send_input.py
-python3 scripts/send_input.py --file tests/fixtures/sample_events.json
-python3 scripts/send_input.py --hand-made
+docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py
+docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
+docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py --hand-made
 bash scripts/watch_tables.sh
 bash scripts/export_kafka.sh
 ```
 
 PowerShell:
 ```powershell
-python scripts/send_input.py --file tests/fixtures/sample_events.json
 .\scripts\watch_tables.ps1
 ```
 
@@ -118,32 +115,28 @@ ingestion is left running. Direct events skip NiFi's duplicate check and allow-l
 unique event IDs are your responsibility. No actor login is requested or sent.
 For `created_at`, enter only the UTC date (`yyyy-MM-dd`); the current UTC time is added automatically.
 
-Quick send with defaults and the hand-input tests:
+Quick send with defaults through the Docker tools image:
 ```bash
-python3 scripts/hand_input.py --quick
-python3 tests/test_hand_input.py
+bash scripts/add_event.sh --quick
+docker compose --profile test run --rm tests-unit
 ```
 
 PowerShell:
 ```powershell
-python scripts/hand_input.py --quick
-python tests/test_hand_input.py
+.\scripts\add_event.ps1 --quick
+docker compose --profile test run --rm tests-unit
 ```
 
 # Use only saved files (no internet)
 
-In `.env` set `LIVE_SOURCE=off`, then a clean start:
+In `.env` set `LIVE_SOURCE=off`, then restart without deleting data:
 ```bash
-docker compose down -v
-docker compose up -d --build
+bash start_all.sh --keep
 ```
 
 ## Reset everything
 
-```bash
-docker compose down -v
-rm -rf checkpoints/*
-```
+Do not delete Kafka volumes or Spark checkpoints as part of normal offline-mode setup. If you explicitly need a destructive reset, use `bash start_all.sh --clean` and review its confirmation prompt.
 
 ## If something does not work
 
@@ -157,5 +150,5 @@ docker compose logs --tail=50 <service>   # service: nifi, kafka, spark, superse
 | NiFi page does not open | Wait 3-5 minutes after the start |
 | Dashboard is empty | Wait 1-2 minutes, then refresh the page |
 | `data/input` is empty | Normal. NiFi reads GitHub directly. |
-| Permission errors on `data` | `chmod -R 777 data checkpoints nifi/flow-export` |
+| Permission errors on `data` | Re-run folder preparation without recursively changing stored file permissions. |
 | Port already in use (8080, 8088, 4040, 10000) | Stop the program that uses it, or change the port in `docker-compose.yml` |

@@ -12,5 +12,10 @@ data/kafka_out/*
 !data/kafka_out/.gitkeep
 spark/.ivy2/
 __pycache__/
+.pytest_cache/
 *.pyc
+derby.log
+metastore_db/
+spark-warehouse/
 .env.local
+.env

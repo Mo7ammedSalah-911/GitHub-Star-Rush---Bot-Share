@@ -115,6 +115,8 @@ flowchart LR
 | `spark` | `apache/spark:...-java21-python3-ubuntu` | Streaming job + Thrift Server |
 | `superset` | built from `superset/Dockerfile` | Dashboard web server |
 | `superset-setup` | same Superset image | Builds the dashboard once, then exits |
+| `tests-unit` | Spark image + pinned test requirements | Pytest unit and consistency suite (`test` profile) |
+| `tests-course` | Python test image + Docker CLI | Six integration/course tests (`test` profile) |
 
 ### Design decisions
 
@@ -148,19 +150,23 @@ flowchart LR
 <a id="quick-start"></a>
 <img src="assets/headers/03-quick-start.gif" alt="03 Quick Start" width="100%"/>
 
-**Requirements:** Docker Desktop (Windows: with WSL2) or Docker Engine with `docker compose`, about 6-8 GB free RAM, and internet access (for live GitHub data and the first-time image downloads).
+**Requirements:** Docker Desktop (Windows: with WSL2) or Docker Engine with `docker compose`, about 8 GB available to Docker for the full stack, and internet access (for live GitHub data and the first-time image downloads).
+
+If `.env` is absent, `start_all.sh` creates it from the non-secret demo template `.env.example`.
+For manual startup, run `cp .env.example .env` once before `docker compose`.
 
 ### Option 1: one command (recommended)
 
 ```bash
-bash start_all.sh
+bash start_all.sh --keep
 ```
 
-It checks Docker, prepares folders, cleans the old run, builds and starts everything, waits for NiFi, Spark and Superset, and follows the Spark report.
+It checks Docker, prepares folders, builds and starts the services, waits for NiFi, Spark and Superset, and follows the Spark report. The default and `--keep` modes preserve containers, volumes, checkpoints, and generated data.
 
 | Flag | Meaning |
 |:--|:--|
-| `--keep` | Start again and keep the old data |
+| `--keep` | Explicitly keep all existing state (the default) |
+| `--clean` | Show the deletion list and require typing `YES` before deleting project state |
 | `--no-logs` | Do not follow the Spark console at the end |
 
 ### Option 2: step by step
@@ -168,16 +174,13 @@ It checks Docker, prepares folders, cleans the old run, builds and starts everyt
 ```bash
 # 1) Prepare folders (Linux / macOS / WSL2)
 mkdir -p data/input data/recorded data/output checkpoints nifi/flow-export
-chmod -R 777 data checkpoints nifi/flow-export
+chmod 777 data data/input data/recorded data/output checkpoints nifi/flow-export
+cp .env.example .env
 
-# 2) Clean the old run (deletes Kafka, NiFi, Spark state)
-docker compose down -v
-rm -rf checkpoints/*
-
-# 3) Build and start everything (first start: 5-10 minutes of downloads)
+# 2) Build and start everything without removing existing state
 docker compose up -d --build
 
-# 4) Watch the Spark console (first report after about 20 s)
+# 3) Watch the Spark console (first report after about 20 s)
 docker compose logs -f --tail=0 spark
 ```
 
@@ -198,17 +201,19 @@ Run `bash scripts/add_event.sh` (Linux/macOS/WSL/Git Bash) or
 `.\scripts\add_event.ps1` (Windows PowerShell) to enter and review one event at a time.
 The tool sends directly to Kafka while the live NiFi GitHub flow continues. These events skip
 NiFi's duplicate check and allow-list filter, so you are responsible for unique event IDs.
-It never asks for or sends an actor login. For a non-interactive default event, run
-`python3 scripts/hand_input.py --quick` (PowerShell: `python scripts/hand_input.py --quick`).
+It never asks for or sends an actor login. For a non-interactive default event, run `bash scripts/add_event.sh --quick`; the launcher uses the
+Docker `tools` profile, so Python is not needed on the host.
 For `created_at`, enter only the UTC date (`yyyy-MM-dd`); the current UTC time is added automatically.
 
-Stop: `docker compose down` | Clean restart: `sh scripts/reset.sh`
+- Stop (keeps data): `docker compose down`
+- Safe restart: `bash start_all.sh --keep`
+- Destructive reset: `bash start_all.sh --clean` (review its deletion list and type `YES`)
 
 ### Service URLs and ports
 
 | Tool | URL / address | Login | What you see |
 |:--|:--|:--|:--|
-| **Superset dashboard** | http://localhost:8088/superset/dashboard/github-star-rush/ | `admin` / `admin` | Live dashboard |
+| **Superset dashboard** | http://localhost:8088/superset/dashboard/github-star-rush/ | credentials in `.env` | Live dashboard |
 | **NiFi** | http://localhost:8080/nifi | none | Flow canvas |
 | **Kafka UI** | http://localhost:8081 | none | Topics and messages |
 | **Spark UI** | http://localhost:4040 | none | Streaming queries |
@@ -223,15 +228,15 @@ Stop: `docker compose down` | Clean restart: `sh scripts/reset.sh`
 ```text
 github-star-rush/
 │
-├── docker-compose.yml          All services, volumes and start order (one command)
-├── .env                        Every setting: versions, topics, windows, poll rate, filter list
+├── docker-compose.yml          Services, volumes, health checks and the Docker tools profile
+├── .env.example                Non-secret settings template (copy to .env)
 ├── .gitignore                  Ignores generated data, checkpoints, caches
 ├── .vscode/
 │   └── settings.json           Editor: python.terminal.useEnvFile = true
 │
 ├── README.md                   This file (full project documentation)
 ├── README_RUN.md               Short "how to run" cheat sheet (commands only)
-├── start_all.sh                One-command clean start + health checks + Spark log follow
+├── start_all.sh                Safe keep-by-default startup + health checks + Spark log follow
 │
 ├── assets/                     README banner, pipeline animation and section header GIFs
 │
@@ -276,12 +281,14 @@ github-star-rush/
 │   ├── test_transforms.py      Spark logic test without Kafka (compares with expected counts)
 │   ├── test_thrift_link.py     Proves SQL clients can read Spark views via the Thrift Server
 │   ├── test_hand_input.py      Direct Kafka input validation, schema and card-layout tests
+│   ├── test_startup_safety.py  Protects the keep-by-default startup and clean confirmation
 │   └── fixtures/
 │       └── sample_events.json  23 hand-made events with known expected results
 │
 ├── scripts/
 │   ├── add_event.sh            Linux/macOS/WSL/Git Bash launcher for direct Kafka hand entry
 │   ├── add_event.ps1           Windows PowerShell launcher for direct Kafka hand entry
+│   ├── Dockerfile.tools        Small Docker image with the Kafka Python client
 │   ├── hand_input.py           Colorized event cards, schema validation and keyed Kafka producer
 │   ├── check_kafka.sh          Shows messages and end offsets of a Kafka topic
 │   ├── save_fallback.sh        Saves real GitHub responses into data/recorded/
@@ -346,6 +353,8 @@ NiFi collects the events, cleans and filters them, and publishes to Kafka. `nifi
 | 6b | Reason = not_relevant | `UpdateAttribute` | `drop_reason=not_relevant` |
 | 7 | Build kept JSON | `ReplaceText` | Builds the kept message (no user name) |
 | 7b | Build dropped JSON | `ReplaceText` | Builds the dropped message |
+| 7c | Save kept JSON | `PutFile` | Writes kept messages to `/data/nifi_out/kept` |
+| 7d | Save dropped JSON | `PutFile` | Writes dropped messages to `/data/nifi_out/dropped` |
 | 8 | Publish to Kafka (kept) | `PublishKafka_2_6` | Topic `github-stars` |
 | 8b | Publish to Kafka (dropped) | `PublishKafka_2_6` | Topic `github-dropped` |
 
@@ -397,7 +406,7 @@ Dropped (`github-dropped`), where `reason` is `duplicate` or `not_relevant`:
 
 **Notes**
 
-- The flow is built **once**. NiFi keeps it in a Docker volume. To rebuild: `docker compose down -v` then `docker compose up -d --build`.
+- The flow is built **once**. NiFi keeps it in a Docker volume. Rebuilding the flow is destructive; use `bash start_all.sh --clean` only after reviewing its deletion list and typing `YES`.
 - With `LIVE_SOURCE=off` the live processor is **DISABLED** and only `GetFile` feeds the flow.
 - An optional `GITHUB_TOKEN` is sent as `Authorization: Bearer ...` for a higher rate limit.
 - NiFi needs 2-5 minutes to start; the page may not open before that.
@@ -431,7 +440,7 @@ docker compose exec kafka /opt/kafka/bin/kafka-get-offsets.sh \
   --bootstrap-server kafka:29092 --topic github-stars
 ```
 
-> After `docker compose down -v` (Kafka data deleted), also delete `checkpoints/` (`start_all.sh` does it). Otherwise Spark expects offsets that no longer exist.
+> If Kafka is intentionally reset, its matching Spark checkpoints must also be archived or reset before Spark restarts. The safe startup path does not reset either.
 
 ### 3. Processing (Spark Structured Streaming)
 
@@ -529,11 +538,16 @@ sh scripts/save_fallback.sh 3          # save 3 REAL responses (2 min apart)
 
 # Later, without internet:
 sed -i 's/^LIVE_SOURCE=.*/LIVE_SOURCE=off/' .env
-docker compose down -v && docker compose up -d --build
+bash start_all.sh --clean
 cp data/recorded/*.json data/input/    # NiFi GetFile reads and removes them
 ```
 
-Compare with the expected numbers: `python3 scripts/expected_counts.py data/recorded/<file>.json`
+Changing the live-source setting in an already-deployed NiFi flow requires a destructive flow
+rebuild. The command lists the state it will delete and requires typing `YES`; do not use it for
+routine startup.
+
+Compare with the expected numbers inside the test container:
+`docker compose --profile test run --rm tests-course python /opt/repo/scripts/expected_counts.py /opt/repo/data/recorded/<file>.json`
 
 <br/>
 
@@ -542,7 +556,7 @@ Compare with the expected numbers: `python3 scripts/expected_counts.py data/reco
 
 ### Configuration reference (`.env`)
 
-After a change run `docker compose up -d`. **NiFi settings need a rebuilt flow:** `docker compose down -v` then `docker compose up -d --build`.
+After a change run `docker compose up -d`. **NiFi settings need a rebuilt flow:** `bash start_all.sh --clean` (review the deletion list and type `YES`).
 
 **Versions**
 
@@ -594,8 +608,8 @@ After a change run `docker compose up -d`. **NiFi settings need a rebuilt flow:*
 
 | Script | Use |
 |:--|:--|
-| `start_all.sh` | Clean start with checks (`--keep`, `--no-logs`) |
-| `scripts/reset.sh` | `docker compose down -v` + delete checkpoints and output (via an alpine container, handles root-owned files) |
+| `start_all.sh` | Keep-by-default startup with checks (`--keep`, `--clean`, `--no-logs`) |
+| `scripts/reset.sh` | Legacy destructive reset; do not use for normal startup |
 | `scripts/check_kafka.sh [topic] [n]` | Print n messages and end offsets of a topic |
 | `scripts/save_fallback.sh [count]` | Save real GitHub responses to `data/recorded/` (2 min apart) |
 | `scripts/expected_counts.py <file>` | Print the numbers NiFi should produce for a saved file |
@@ -617,7 +631,7 @@ cp data/recorded/*.json data/input/       # replay saved data
 | Spark code or `.env` | `docker compose up -d spark` |
 | `superset_config.py` | `docker compose up -d --build superset`, then `docker compose run --rm superset-setup` |
 | `create_dashboard.py` | `docker compose run --rm superset-setup` |
-| `deploy_flow.py` / NiFi settings | `docker compose down -v` then `docker compose up -d --build` |
+| `deploy_flow.py` / NiFi settings | Destructive flow rebuild via `bash start_all.sh --clean`, only after reviewing its prompt |
 
 <br/>
 
@@ -634,10 +648,13 @@ Six tests from the checklist (details and screenshot guidance in `docs/TESTING.m
 
 ### Preparation (exact-count tests)
 
+The supplied `.env.example` already uses `LIVE_SOURCE=off`. For an existing persistent NiFi flow
+that was deployed with live polling enabled, rebuilding it is destructive; use the confirmed
+`--clean` workflow only if you intend to reset the listed project state.
+
 ```bash
-sh scripts/reset.sh
 sed -i 's/^LIVE_SOURCE=.*/LIVE_SOURCE=off/' .env     # Windows: edit .env by hand
-docker compose up -d --build
+bash start_all.sh --clean
 docker compose logs nifi-deployer                    # wait for "LIVE_SOURCE=off ..."
 cp tests/fixtures/sample_events.json data/input/
 ```
@@ -658,14 +675,20 @@ Procedures and screenshot guidance for each test are in `docs/TESTING.md`.
 ### Automated unit-level tests
 
 ```bash
-# Spark logic without Kafka (inside Docker)
-docker compose exec spark /opt/spark/bin/spark-submit /opt/tests/test_transforms.py
+# Build pinned test environments; no host Python or Java is needed
+docker compose --profile test build tests-unit tests-course
 
-# On your PC (Java 17 or 21)
-pip install pyspark==4.1.3 && python3 tests/test_transforms.py
+# All unit, Spark edge/window, Thrift, and consistency tests
+docker compose --profile test run --rm tests-unit
 
-# Thrift link (Spark -> SQL client)
-pip install pyspark==4.1.3 pyhive thrift && python3 tests/test_thrift_link.py
+# Six NiFi/Kafka/Spark course tests
+docker compose --profile test run --rm tests-course
+
+# Run one course test
+docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 5
+
+# Or run the same Docker-only sequence via bash
+bash tests/run_all.sh
 ```
 
 `test_transforms.py` applies the NiFi rules in Python (`expected_counts.py`), runs the same data through the Spark functions and prints `[OK]` / `[FAIL]` per check (kept, bots, stars, dropped, top repo).
@@ -710,9 +733,9 @@ pip install pyspark==4.1.3 pyhive thrift && python3 tests/test_thrift_link.py
 | NiFi processor shows yellow/red warning | Read `docker compose logs nifi-deployer` (prints validation problems) |
 | I see only one box on the NiFi canvas | It is the process group: double-click it |
 | `data/input` is empty | Normal with `LIVE_SOURCE=on` |
-| `Permission denied` on data folders | `chmod -R 777 data checkpoints nifi/flow-export` |
+| `Permission denied` on data folders | Apply permissions to the required directories only; avoid recursive changes to stored files. |
 | Port already in use (8080, 8088, 4040, 10000) | Stop the other program or change the port in `docker-compose.yml` |
-| Spark fails after Kafka was reset | Delete `checkpoints/` (or use `start_all.sh`) |
+| Spark fails after Kafka was reset | Do not delete checkpoints. Archive the matching checkpoints and ask before recreating Kafka volumes. |
 | Banner shows as plain text | Check `HTML_SANITIZATION_SCHEMA_EXTENSIONS` in `superset_config.py`, restart Superset, rebuild the dashboard |
 | Java stack traces in Spark console | Harmless Kafka shutdown messages; hidden by `log4j2.properties` and the `grep` filter |
 | Dashboard empty briefly after Spark restart | Normal; views refill after the first micro-batch (10 s) |
@@ -720,7 +743,7 @@ pip install pyspark==4.1.3 pyhive thrift && python3 tests/test_thrift_link.py
 | `DetectDuplicate` stays invalid | Enable `Cache Server` and `Cache Client` (port `4557`) and select the client in the processor |
 | Duplicates appear after a restart | Expected (at-least-once). Explain it in the restart test evidence |
 | Windowed results do not show up | Append mode only emits a window after the watermark closes it; this project uses `complete` mode |
-| Everything is broken | `sh scripts/reset.sh`, then start again |
+| Everything is broken | Inspect service logs first. A destructive reset requires `bash start_all.sh --clean` and typing `YES`. |
 
 ### Known limitations
 
