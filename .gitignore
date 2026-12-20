@@ -19,3 +19,4 @@ metastore_db/
 spark-warehouse/
 .env.local
 .env
+docs/VideoGithub.mp4
