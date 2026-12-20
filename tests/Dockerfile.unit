@@ -1,0 +1,20 @@
+ARG SPARK_VERSION=4.1.3
+ARG SCALA_VERSION=2.13
+FROM apache/spark:${SPARK_VERSION}-scala${SCALA_VERSION}-java21-python3-ubuntu
+
+USER root
+ARG SPARK_VERSION
+ENV PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.9-src.zip
+ENV PYTHONPYCACHEPREFIX=/tmp/pycache
+ENV SPARK_LOCAL_IP=127.0.0.1
+ENV SPARK_LOCAL_DIRS=/tmp/spark-local
+WORKDIR /opt/repo
+
+RUN ln -sf /usr/bin/python3 /usr/local/bin/python \
+    && PYTHONPATH="$PYTHONPATH" python -c "import pyspark; assert pyspark.__version__ == '${SPARK_VERSION}', pyspark.__version__"
+
+COPY requirements-test.txt /tmp/requirements-test.txt
+RUN grep -v '^pyspark==' /tmp/requirements-test.txt > /tmp/requirements-test-base.txt \
+    && python -m pip install --no-cache-dir -r /tmp/requirements-test-base.txt
+
+CMD ["python", "-m", "pytest", "-q", "/opt/repo/tests", "--ignore=/opt/repo/tests/course"]

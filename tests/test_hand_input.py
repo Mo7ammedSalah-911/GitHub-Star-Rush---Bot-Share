@@ -5,6 +5,8 @@ import io
 import json
 import os
 import sys
+import types
+from collections import namedtuple
 from unittest.mock import patch
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -143,6 +145,61 @@ def test_summary_width():
     print("[OK] session summary table borders stay aligned with ANSI")
 
 
+def test_add_event_launchers_use_docker_tools_profile():
+    scripts = os.path.join(here, "..", "scripts")
+    with open(os.path.join(scripts, "add_event.sh"), encoding="utf-8") as handle:
+        bash_launcher = handle.read()
+    with open(os.path.join(scripts, "add_event.ps1"), encoding="utf-8") as handle:
+        powershell_launcher = handle.read()
+
+    assert "MSYS_NO_PATHCONV=1" in bash_launcher
+    assert "docker compose --profile tools run --rm tools python '/opt/scripts/hand_input.py'" in bash_launcher
+    assert "python3 scripts/hand_input.py" not in bash_launcher
+    assert "docker compose --profile tools run --rm tools python" in powershell_launcher
+    assert "'/opt/scripts/hand_input.py'" in powershell_launcher
+    assert 'python "$PSScriptRoot\\hand_input.py"' not in powershell_launcher
+
+
+def test_topic_message_count_uses_supported_kafka_python_api():
+    topic_partition = namedtuple("TopicPartition", "topic partition")
+    closed = []
+
+    class KafkaError(Exception):
+        pass
+
+    class FakeConsumer:
+        def __init__(self, **kwargs):
+            assert kwargs["request_timeout_ms"] == 5000
+
+        def partitions_for_topic(self, topic):
+            assert topic == "github-stars"
+            return {0, 2}
+
+        def end_offsets(self, partitions):
+            return {
+                partition: offset
+                for partition, offset in zip(partitions, (3, 4))
+            }
+
+        def close(self):
+            closed.append(True)
+
+    kafka_module = types.ModuleType("kafka")
+    kafka_module.__path__ = []
+    kafka_module.KafkaConsumer = FakeConsumer
+    kafka_module.TopicPartition = topic_partition
+    errors_module = types.ModuleType("kafka.errors")
+    errors_module.KafkaError = KafkaError
+
+    with patch.dict(
+        sys.modules,
+        {"kafka": kafka_module, "kafka.errors": errors_module},
+    ):
+        assert hand_input.topic_message_count("github-stars", "kafka:29092") == 7
+
+    assert closed == [True]
+
+
 # Run the focused assertions.
 def main():
     test_validators()
@@ -150,6 +207,8 @@ def main():
     test_created_at_date_prompt()
     test_card_width()
     test_summary_width()
+    test_add_event_launchers_use_docker_tools_profile()
+    test_topic_message_count_uses_supported_kafka_python_api()
 
 
 if __name__ == "__main__":

@@ -1,82 +1,94 @@
-"""
-test_transforms.py - checks the Spark logic WITHOUT Kafka.
+"""Fixture-driven checks for the Spark transformation functions."""
 
-Steps:
-  1. take the test file and apply the NiFi rules (scripts/expected_counts.py)
-  2. send the result through our Spark functions as a normal DataFrame
-  3. compare the Spark numbers with the expected numbers
-
-Run inside Docker:
-  docker compose exec spark /opt/spark/bin/spark-submit /opt/tests/test_transforms.py
-Run on your PC (needs Java 17 or 21):
-  pip install pyspark==4.1.3 && python3 tests/test_transforms.py
-"""
 import json
-import os
 import sys
+from pathlib import Path
 
-# Make our own modules importable (works on the PC and inside Docker)
-here = os.path.dirname(os.path.abspath(__file__))
-for folder in [os.path.join(here, "..", "spark", "app"), "/opt/app",
-               os.path.join(here, "..", "scripts"), "/opt/scripts"]:
-    sys.path.append(folder)
-
+import pytest
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "spark" / "app"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import transforms
 from expected_counts import apply_nifi_rules
 
-spark = (SparkSession.builder.master("local[2]").appName("test")
-         .config("spark.sql.session.timeZone", "UTC")
-         .config("spark.sql.ansi.enabled", "false")
-         .config("spark.sql.shuffle.partitions", "2")
-         .config("spark.ui.enabled", "false")
-         .getOrCreate())
-spark.sparkContext.setLogLevel("ERROR")
 
-# 1. Expected numbers (plain Python)
-events = json.load(open(os.path.join(here, "fixtures", "sample_events.json")))
-kept, dropped = apply_nifi_rules(events)
+@pytest.fixture(scope="module")
+def spark():
+    session = (
+        SparkSession.builder.master("local[2]")
+        .appName("transform-fixture-tests")
+        .config("spark.sql.session.timeZone", "UTC")
+        .config("spark.sql.ansi.enabled", "false")
+        .config("spark.sql.shuffle.partitions", "2")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
+    )
+    session.sparkContext.setLogLevel("ERROR")
+    yield session
+    session.stop()
 
 
-# 2. Pretend these JSON lines came from Kafka (columns: value, timestamp)
-def fake_kafka(messages):
-    rows = [(json.dumps(m), None) for m in messages]
+def fixture_messages(spark, messages):
+    rows = [(json.dumps(message), None) for message in messages]
     return spark.createDataFrame(rows, "value STRING, timestamp TIMESTAMP")
 
 
-kept_df = transforms.parse_kept(fake_kafka(kept))
-dropped_df = transforms.parse_dropped(fake_kafka(dropped))
+def fixture_transform_results(spark):
+    events = json.loads((ROOT / "tests" / "fixtures" / "sample_events.json").read_text())
+    kept, dropped = apply_nifi_rules(events)
+    kept_df = transforms.parse_kept(fixture_messages(spark, kept))
+    dropped_df = transforms.parse_dropped(fixture_messages(spark, dropped))
 
-# 3. Run our Spark functions
-bot = transforms.bot_share(kept_df).orderBy("window_start")
-stars = transforms.star_counts(kept_df)
-mix = transforms.event_mix(kept_df)
-drop = transforms.dropped_counts(dropped_df)
+    bot = transforms.bot_share(kept_df)
+    stars = transforms.star_counts(kept_df)
+    mix = transforms.event_mix(kept_df)
+    dropped_counts = transforms.dropped_counts(dropped_df)
+    totals = {
+        "kept": bot.agg(F.sum("total_events")).first()[0],
+        "bots": bot.agg(F.sum("bot_events")).first()[0],
+        "stars": mix.where("event_type = 'WatchEvent'").agg(F.sum("events")).first()[0],
+        "dropped": dropped_counts.agg(F.sum("dropped_events")).first()[0],
+    }
+    best_repo = (
+        stars.groupBy("repo")
+        .agg(F.max("star_count").alias("star_count"))
+        .orderBy(F.desc("star_count"))
+        .first()
+    )
+    return totals, best_repo["repo"]
 
-bot.show(truncate=False)
-stars.orderBy("window_start", F.desc("star_count")).show(50, truncate=False)
 
-# 4. Compare Spark numbers with expected numbers
-total = bot.agg(F.sum("total_events")).first()[0]
-bots = bot.agg(F.sum("bot_events")).first()[0]
-star_events = mix.where("event_type = 'WatchEvent'").agg(F.sum("events")).first()[0]
-dropped_total = drop.agg(F.sum("dropped_events")).first()[0]
-best_repo = stars.groupBy("repo").agg(F.max("star_count").alias("m")).orderBy(F.desc("m")).first()
+def test_sample_fixture_transform_counts(spark):
+    totals, best_repo = fixture_transform_results(spark)
+    assert totals == {"kept": 18, "bots": 3, "stars": 8, "dropped": 5}
+    assert best_repo == "demo-org/rocket-ui"
+    print("[OK] Spark fixture transforms: kept=18 bots=3 stars=8 dropped=5 top=demo-org/rocket-ui")
 
-checks = [
-    ("kept events",        total,             len(kept)),
-    ("bot events",         bots,              len([k for k in kept if k["is_bot"]])),
-    ("stars (event mix)",  star_events,       len([k for k in kept if k["is_star"]])),
-    ("dropped events",     dropped_total,     len(dropped)),
-    ("top repo in 10 min", best_repo["repo"], "demo-org/rocket-ui"),
-]
-ok = True
-for name, got, want in checks:
-    status = "OK  " if got == want else "FAIL"
-    ok = ok and got == want
-    print(f"[{status}] {name:20s} spark={got}  expected={want}")
 
-spark.stop()
-sys.exit(0 if ok else 1)
+def main():
+    spark_session = (
+        SparkSession.builder.master("local[2]")
+        .appName("transform-fixture-tests")
+        .config("spark.sql.session.timeZone", "UTC")
+        .config("spark.sql.ansi.enabled", "false")
+        .config("spark.sql.shuffle.partitions", "2")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
+    )
+    spark_session.sparkContext.setLogLevel("ERROR")
+    try:
+        totals, best_repo = fixture_transform_results(spark_session)
+        passed = totals == {"kept": 18, "bots": 3, "stars": 8, "dropped": 5} and best_repo == "demo-org/rocket-ui"
+        print(f"[{'OK' if passed else 'FAIL'}] Spark fixture transforms: {totals}, top={best_repo}")
+        if not passed:
+            raise SystemExit(1)
+    finally:
+        spark_session.stop()
+
+
+if __name__ == "__main__":
+    main()
