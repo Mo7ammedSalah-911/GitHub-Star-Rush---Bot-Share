@@ -44,9 +44,9 @@ except Exception:  # very old Python: ignore, tables still work in most terminal
 # ---------------------------------------------------------------------------
 spark = (
     SparkSession.builder.appName("GitHubStarRush")
-    .master("local[*]")
+    .master("local[2]")
     .config("spark.sql.session.timeZone", "UTC")
-    .config("spark.sql.shuffle.partitions", "4")  # small data, so few partitions
+    .config("spark.sql.shuffle.partitions", "2")
     .config("spark.sql.ansi.enabled", "false")  # Spark 4 is strict by default
     .config("spark.sql.streaming.metricsEnabled", "false")
     .config("spark.sql.warehouse.dir", "/tmp/spark-warehouse")

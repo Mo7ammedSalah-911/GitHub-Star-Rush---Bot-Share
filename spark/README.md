@@ -2,6 +2,8 @@
 
 Spark is the **third stage** of the pipeline. It reads the Kafka topics continuously (Structured Streaming), calculates the statistics, prints a live report, and serves the results to Superset.
 
+The stack uses Spark 4.1.3 with Scala 2.13 and Java 21. The Spark SQL Kafka connector and the test image's bundled PySpark are pinned to the same Spark version.
+
 ```
 GitHub API ──► NiFi ──► Kafka ──► Spark ──► Superset
                                  (you are here)

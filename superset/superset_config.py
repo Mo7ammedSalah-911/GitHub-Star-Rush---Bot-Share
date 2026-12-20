@@ -1,7 +1,7 @@
 # superset_config.py - small settings file for Superset
 import os
 
-SECRET_KEY = os.getenv("SUPERSET_SECRET_KEY", "change-me")   # signs the login cookies
+SECRET_KEY = os.getenv("SUPERSET_SECRET_KEY")
 APP_NAME = "GitHub Star Rush"
 
 # Local demo settings (do NOT use these in production)

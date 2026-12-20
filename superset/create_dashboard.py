@@ -259,9 +259,21 @@ session = requests.Session()
 
 def api(method, path, body=None, params=None):
     """Call the Superset REST API and return the JSON answer."""
-    response = session.request(
-        method, SUPERSET + path, json=body, params=params, timeout=120
-    )
+    for attempt in range(3):
+        response = session.request(
+            method, SUPERSET + path, json=body, params=params, timeout=120
+        )
+        if (
+            response.status_code == 422
+            and "The token is not yet valid (iat)" in response.text
+            and path != "/api/v1/security/login"
+            and attempt < 2
+        ):
+            print("Superset rejected a newly issued token as not-yet-valid; refreshing it.")
+            login()
+            time.sleep(attempt + 1)
+            continue
+        break
     if response.status_code >= 300:
         print(f"ERROR {method} {path} -> {response.status_code}\n{response.text}")
         sys.exit(1)

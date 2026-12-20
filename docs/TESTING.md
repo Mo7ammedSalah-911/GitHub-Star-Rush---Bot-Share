@@ -1,84 +1,65 @@
-# Testing (6 tests from the checklist) + fallback
+# Docker test suite
 
-Take **one screenshot or log per test**. Numbers below are for the known test file
-`tests/fixtures/sample_events.json` (23 records). It is a small hand-made file in the GitHub events format,
-used only for the exact-count tests. For the real fallback, record real data (section at the end).
+The host needs Docker Compose and Bash only. Test dependencies, Python, PySpark, and Java are provided by the test images.
 
-Expected numbers for the fixture (also printed by `python3 scripts/expected_counts.py`):
-
-| Records read | Kept | Dropped | of which duplicates | of which not relevant | Stars | Bot events | Bot share |
-|---|---|---|---|---|---|---|---|
-| 23 | 18 | 5 | 2 | 3 | 8 | 3 | 16.7 % |
-
-## Preparation for the exact-count tests (fresh stack, only the saved file as source)
+## Run the stack and test suites
 
 ```bash
-sh scripts/reset.sh                      # clean start
-sed -i 's/^LIVE_SOURCE=.*/LIVE_SOURCE=off/' .env     # (Windows: edit .env by hand)
-docker compose up -d --build
-docker compose logs nifi-deployer        # wait for "LIVE_SOURCE=off ..."
-cp tests/fixtures/sample_events.json data/input/     # NiFi reads it within 10 seconds
+# Start the stack while preserving existing data and wait for healthy services
+bash start_all.sh --keep --no-logs
+
+# Build both test images
+docker compose --profile test build tests-unit tests-course
+
+# Run all non-course tests, including Spark edge/window and Thrift tests
+docker compose --profile test run --rm tests-unit
+
+# Run all six automated course tests
+docker compose --profile test run --rm tests-course
+
+# Run one course test by number
+docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 5
+
+# Run the Docker-only unit + course sequence
+bash tests/run_all.sh
+
+# Test the Docker-backed manual event launcher
+bash scripts/add_event.sh --quick
 ```
 
-## 1. Source test
-Live mode (`LIVE_SOURCE=on`): in NiFi, processor **1. Poll GitHub events** -> the connection after it shows
-queued/`Out` counts; right click -> **View data provenance** -> open an event -> **Content** shows the GitHub JSON.
-With the fixture: processor **1b. Read saved file** shows `Out 1` (one file), and **2. Split events** shows 23 FlowFiles out.
+`.env.example` contains non-secret demo settings. `start_all.sh` creates `.env` from it when needed. Startup preserves existing state by default; `--clean` is destructive, lists its targets, and requires typing `YES`. For exact fixture testing, keep `LIVE_SOURCE=off`; the supplied example uses this mode.
 
-## 2. Filter test
-NiFi, processor **6. Filter events** - the outgoing connections show:
-`star` = 8, `activity` = 10, `unmatched` = 3. Processor **4. Skip duplicate events**: `duplicate` = 2.
-Open provenance of one `unmatched` FlowFile to show that it is a `GollumEvent`/`MemberEvent`/`ReleaseEvent`.
-(Matching records: 18 = 8 + 10. Non-matching: 3 + 2 duplicates = 5.)
+Each course test has an automatic final health gate. Before its pytest process exits (and before
+`run_all.sh` starts the next test), it waits for Kafka topics, NiFi, and Spark Thrift `SELECT 1`.
 
-## 3. Kafka test
-```bash
-sh scripts/check_kafka.sh github-stars 18      # prints exactly 18 JSON messages, then the offsets
-sh scripts/check_kafka.sh github-dropped 5     # prints exactly 5 messages
-```
-The offsets of the 3 `github-stars` partitions add up to 18. Also visible in Kafka UI: http://localhost:8081.
+## Expected fixture values
 
-## 4. End-to-end test
-Spark console (`docker compose logs spark`, or `data/output/spark_console.log`) and the Superset dashboard must show:
+The 23-record `tests/fixtures/sample_events.json` yields:
 
-| Card | Expected |
-|------|----------|
-| Records kept | 18 |
-| Records dropped | 5 |
-| Stars seen | 8 |
-| Bot events / Human events | 3 / 15 |
-| Bot share (%) | 16.7 |
-| Star leaderboard (top 10 in the last 10 min) | `demo-org/rocket-ui` 4, `demo-org/data-tools` 3, `demo-org/tiny-lib` 1 |
+| Read | Kept | Dropped | Duplicates | Not relevant | Stars | Bots | Humans | Bot share |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 23 | 18 | 5 | 2 | 3 | 8 | 3 | 15 | 16.7% |
 
-Spark logic alone (no Docker data): `docker compose exec spark python3 /opt/tests/test_transforms.py` -> all lines `[OK]`.
+Expected counts are computed by `scripts/expected_counts.py`, not hard-coded as the only oracle. Test inputs receive unique IDs and current timestamps so repeated runs do not collide with NiFi's duplicate cache or Spark's watermark.
 
-## 5. Restart test
-```bash
-docker compose restart nifi spark
-```
-- **Spark** continues from `checkpoints/` (same query folders): no re-processing of finished batches, the
-  cards still show 18 / 5 after the first new micro-batch. `startingOffsets=earliest` is only used the first time.
-- **NiFi** keeps its flow and queued FlowFiles in the Docker volumes. Its duplicate cache is **in memory** and is empty after a restart, so in live mode
-  an event that was already published can come again from the next GitHub poll -> **duplicates in Kafka are possible** (at-least-once delivery).
-  Spark counts them as new events. Show this in the explanation; in the fixture test no duplicates appear because GetFile removed the file.
+## Course test evidence
 
-## 6. Back-pressure test
-1. NiFi: right click the connection before **8. Publish to Kafka (kept)** -> **Configure** -> *Back Pressure Object Threshold* = `5`.
-2. Right click processor **8. Publish to Kafka (kept)** -> **Stop**.
-3. Copy the fixture again with new event ids, or switch the live source on, and wait.
-4. Screenshot: the connection turns red and shows a full progress bar; the upstream connection (before 7) fills up too; NiFi stops
-   scheduling the upstream processors, nothing is lost. Start the processor again and the queues drain.
+Each course test saves timestamped API responses, topic messages, counts, or logs under `docs/evidence/<test-name>/`. The tests print the relevant screenshot target:
 
----
+| Test | Automated proof | Screenshot still needed |
+|---|---|---|
+| Source | One saved file was read, 23 FlowFiles were split, provenance was recorded | NiFi canvas queues and provenance |
+| Filter | 8 stars, 10 activities, 3 unmatched, 2 duplicates; known edge records route correctly | NiFi relationship counters |
+| Kafka | 18 kept and 5 dropped messages, exact message keys, matching PutFile IDs, partition offsets | Kafka UI/consumer output |
+| End-to-end | Kafka counts, Thrift views, CSV snapshots, and Spark console agree | Spark report and Superset dashboard |
+| Restart | Spark resumes from checkpoint; NiFi restart repeats IDs after clearing its in-memory dedupe cache | Checkpoint offsets and NiFi/Spark restart |
+| Back-pressure | Queue reaches five, upstream pauses, then messages drain without loss; threshold restored | Red queue and drained state in NiFi |
 
-## Fallback (no internet or API changes)
+## Manual fallback source
 
 ```bash
-sh scripts/save_fallback.sh 3          # saves 3 REAL responses into data/recorded/ (2 minutes apart)
-# Demo later without internet:
-sed -i 's/^LIVE_SOURCE=.*/LIVE_SOURCE=off/' .env
-docker compose up -d
-cp data/recorded/*.json data/input/    # NiFi GetFile reads them; everything after it is unchanged
+docker compose exec nifi sh -c 'ls -l /data/recorded'
+docker compose --profile test run --rm tests-course python /opt/repo/scripts/expected_counts.py /opt/repo/tests/fixtures/sample_events.json
 ```
-The fallback only replaces the live call. Split, filter, Kafka, Spark and Superset stay the same.
-Compare with the real numbers: `python3 scripts/expected_counts.py data/recorded/<file>.json`
+
+To use live GitHub events, change `LIVE_SOURCE=on` in the local `.env` and restart the stack. Do not put credentials in `.env.example`.

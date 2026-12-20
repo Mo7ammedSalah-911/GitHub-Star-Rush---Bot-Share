@@ -31,9 +31,10 @@ flowchart LR
 ## Filter rules and why
 
 1. **Duplicates are dropped** (`DetectDuplicate` on `event_id`, 1 hour). The GitHub events list changes slowly, so two polls return many of the same events. Without this, stars would be counted twice.
+   Kafka publish failures roll the NiFi session back for retry; transient metadata delays are allowed 30 seconds before a send fails. Delivery remains at-least-once across restarts.
 2. **Stars are separated from other events** (card rule): the star rush needs `WatchEvent` only, while the bot share uses all kept events.
 3. **Our own rule - event-type allow-list + repository name required.** GitHub has about 15 event types. We keep the 8 that show real developer activity (`Watch, Push, PullRequest, Issues, IssueComment, Fork, Create, PullRequestReview`). Types such as `GollumEvent` (wiki), `MemberEvent`, `PublicEvent` or `ReleaseEvent` are rare, and would make the bot share depend on a few special events. Dropping them keeps the percentage comparable and Kafka smaller. The list is a setting (`EVENT_ALLOWLIST`), so the team can change it.
-4. **Bot = login ends with `[bot]`** (card rule). Bots without this suffix are not detected - a known limit.
+4. **Bot = login ends with lowercase `[bot]`** (case-sensitive card rule). Uppercase `[BOT]` is not detected; bots without the lowercase suffix are not detected.
 
 ## Spark windows
 

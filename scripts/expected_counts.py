@@ -4,7 +4,8 @@ expected_counts.py - computes the numbers we EXPECT, from a saved GitHub events 
 It repeats the NiFi rules in plain Python, so we can compare:
    expected numbers  <->  Kafka topics  <->  Spark / Superset numbers
 
-Use:   python3 scripts/expected_counts.py data/input/my_saved_events.json
+Use:   docker compose --profile test run --rm tests-course python
+       /opt/repo/scripts/expected_counts.py /opt/repo/data/input/my_saved_events.json
 """
 import json
 import sys

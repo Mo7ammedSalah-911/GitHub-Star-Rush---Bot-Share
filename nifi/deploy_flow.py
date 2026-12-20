@@ -321,6 +321,7 @@ def main():
         {
             "is_bot": "${actor_login:endsWith('[bot]')}",
             "is_star": "${event_type:equals('WatchEvent')}",
+            "filename": "${event_id}.json",
         },
     )
 
@@ -350,7 +351,7 @@ def main():
         "5b. Reason = duplicate",
         1000,
         650,
-        {"drop_reason": "duplicate"},
+        {"drop_reason": "duplicate", "filename": "${event_id}.json"},
     )
     reason_filter = add_processor(
         g,
@@ -358,7 +359,7 @@ def main():
         "6b. Reason = not_relevant",
         1500,
         650,
-        {"drop_reason": "not_relevant"},
+        {"drop_reason": "not_relevant", "filename": "${event_id}.json"},
     )
     dropped_json = add_processor(
         g,
@@ -429,6 +430,8 @@ def main():
             "topic": topic,
             "acks": "all",
             "use-transactions": "false",
+            "Failure Strategy": "Rollback",
+            "max.block.ms": "30 sec",
             "kafka-key": "${event_id}",
         }
 
@@ -462,7 +465,8 @@ def main():
     connect(g, dedupe, flag, ["non-duplicate"])
     connect(g, dedupe, reason_dup, ["duplicate"])
     connect(g, flag, route, ["success"])
-    connect(g, route, kept_json, ["star", "activity"])
+    connect(g, route, kept_json, ["star"])
+    connect(g, route, kept_json, ["activity"])
     connect(g, route, reason_filter, ["unmatched"])
     connect(g, reason_dup, dropped_json, ["success"])
     connect(g, reason_filter, dropped_json, ["success"])

@@ -5,7 +5,6 @@ import argparse
 import json
 import os
 import re
-import subprocess
 import sys
 import textwrap
 import uuid
@@ -196,21 +195,27 @@ def load_settings():
                 continue
             key, value = line.split("=", 1)
             values[key.strip()] = value.strip()
-    allowed = [
-        item.strip()
-        for item in values.get(
+    allowlist = os.getenv(
+        "EVENT_ALLOWLIST",
+        values.get(
             "EVENT_ALLOWLIST",
             "WatchEvent,PushEvent,PullRequestEvent,IssuesEvent,IssueCommentEvent,"
             "ForkEvent,CreateEvent,PullRequestReviewEvent",
-        ).split(",")
-        if item.strip()
-    ]
+        ),
+    )
+    allowed = [item.strip() for item in allowlist.split(",") if item.strip()]
     if "WatchEvent" in allowed:
         allowed.remove("WatchEvent")
     allowed.insert(0, "WatchEvent")
     return {
-        "kept_topic": values.get("KAFKA_TOPIC", "github-stars"),
-        "dropped_topic": values.get("KAFKA_DROPPED_TOPIC", "github-dropped"),
+        "bootstrap": os.getenv("KAFKA_BOOTSTRAP", "kafka:29092"),
+        "kept_topic": os.getenv(
+            "KAFKA_TOPIC", values.get("KAFKA_TOPIC", "github-stars")
+        ),
+        "dropped_topic": os.getenv(
+            "KAFKA_DROPPED_TOPIC",
+            values.get("KAFKA_DROPPED_TOPIC", "github-dropped"),
+        ),
         "allowed_types": allowed,
     }
 
@@ -814,35 +819,25 @@ def edit_event(topic, message, settings, used_ids, repositories):
 # Check that Kafka and both configured topics are available before sending.
 def check_kafka_ready(settings):
     try:
-        running = subprocess.run(
-            ["docker", "inspect", "-f", "{{.State.Running}}", "gsr-kafka"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-            check=False,
+        from kafka import KafkaAdminClient
+        from kafka.errors import KafkaError
+    except ImportError:
+        return "Kafka client is missing. Run this tool with the Docker tools profile."
+
+    client = None
+    try:
+        client = KafkaAdminClient(
+            bootstrap_servers=settings["bootstrap"],
+            request_timeout_ms=5000,
+            api_version_auto_timeout_ms=5000,
         )
-        if running.returncode != 0 or running.stdout.strip().lower() != "true":
-            return "Kafka container gsr-kafka is not running."
-        topics = subprocess.run(
-            [
-                "docker",
-                "exec",
-                "gsr-kafka",
-                "/opt/kafka/bin/kafka-topics.sh",
-                "--bootstrap-server",
-                "localhost:9092",
-                "--list",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=15,
-            check=False,
-        )
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        return "Could not check Docker/Kafka. Make sure Docker is running."
-    if topics.returncode != 0:
-        return "Could not list Kafka topics from gsr-kafka."
-    available = set(topics.stdout.splitlines())
+        available = set(client.list_topics())
+    except (KafkaError, OSError, TimeoutError) as error:
+        return f"Could not connect to Kafka at {settings['bootstrap']}: {error}"
+    finally:
+        if client is not None:
+            client.close()
+
     missing = [
         topic
         for topic in (settings["kept_topic"], settings["dropped_topic"])
@@ -866,88 +861,79 @@ def show_readiness_error(message):
     )
 
 
-# Send one keyed JSON record through kafka-console-producer.
-def send_to_kafka(topic, message):
-    payload = message["event_id"] + "|" + json.dumps(
-        message,
-        separators=(",", ":"),
-        ensure_ascii=False,
-    )
-    command = [
-        "docker",
-        "exec",
-        "-i",
-        "gsr-kafka",
-        "/opt/kafka/bin/kafka-console-producer.sh",
-        "--bootstrap-server",
-        "localhost:9092",
-        "--topic",
-        topic,
-        "--property",
-        "parse.key=true",
-        "--property",
-        "key.separator=|",
-    ]
+def send_to_kafka(topic, message, bootstrap_servers):
     try:
-        result = subprocess.run(
-            command,
-            input=payload + "\n",
-            capture_output=True,
-            text=True,
-            timeout=20,
-            check=False,
+        from kafka import KafkaProducer
+        from kafka.errors import KafkaError
+    except ImportError:
+        print_box(
+            "SEND FAILED",
+            ["Kafka client is missing. Run this tool with the Docker tools profile."],
+            "red",
         )
-    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+
+    producer = None
+    payload = json.dumps(message, separators=(",", ":"), ensure_ascii=False)
+    try:
+        producer = KafkaProducer(
+            bootstrap_servers=bootstrap_servers,
+            key_serializer=lambda value: value.encode("utf-8"),
+            value_serializer=lambda value: value.encode("utf-8"),
+            request_timeout_ms=10000,
+            max_block_ms=10000,
+        )
+        producer.send(
+            topic,
+            key=message["event_id"],
+            value=payload,
+        ).get(timeout=15)
+    except (KafkaError, OSError, TimeoutError) as error:
         print_box(
             "SEND FAILED",
             [
-                paint("Could not run the Kafka producer.", "red"),
+                paint(f"Kafka did not accept the event: {error}", "red"),
                 "Check docker compose logs kafka and retry.",
             ],
             "red",
         )
         return False
-    if result.returncode != 0:
-        print_box(
-            "SEND FAILED",
-            [
-                paint("Kafka did not accept the event.", "red"),
-                "Check docker compose logs kafka and retry.",
-            ],
-            "red",
-        )
-        return False
+    finally:
+        if producer is not None:
+            producer.close(timeout=5)
     return True
 
 
 # Read Kafka end offsets and return the total number of topic messages.
-def topic_message_count(topic):
-    command = [
-        "docker",
-        "exec",
-        "gsr-kafka",
-        "/opt/kafka/bin/kafka-get-offsets.sh",
-        "--bootstrap-server",
-        "localhost:9092",
-        "--topic",
-        topic,
-    ]
+def topic_message_count(topic, bootstrap_servers):
     try:
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=15,
-            check=False,
+        from kafka import KafkaConsumer, TopicPartition
+        from kafka.errors import KafkaError
+    except ImportError:
+        return None
+
+    consumer = None
+    try:
+        consumer = KafkaConsumer(
+            bootstrap_servers=bootstrap_servers,
+            group_id=None,
+            enable_auto_commit=False,
+            request_timeout_ms=5000,
+            api_version_auto_timeout_ms=5000,
         )
-    except (FileNotFoundError, subprocess.TimeoutExpired):
+        partitions = consumer.partitions_for_topic(topic)
+        if not partitions:
+            return 0
+        topic_partitions = [
+            TopicPartition(topic, partition) for partition in partitions
+        ]
+        offsets = consumer.end_offsets(topic_partitions)
+        return sum(offsets[partition] for partition in topic_partitions)
+    except (KafkaError, OSError, TimeoutError):
         return None
-    if result.returncode != 0:
-        return None
-    try:
-        return sum(int(line.rsplit(":", 1)[1]) for line in result.stdout.splitlines())
-    except (IndexError, ValueError):
-        return None
+    finally:
+        if consumer is not None:
+            consumer.close()
 
 
 # Send an event, record the session counts, and display the new topic offset.
@@ -959,7 +945,7 @@ def send_event(topic, message, sent_events, used_ids, repositories, settings):
             "red",
         )
         return False
-    if not send_to_kafka(topic, message):
+    if not send_to_kafka(topic, message, settings["bootstrap"]):
         return False
     used_ids.add(message["event_id"])
     sent_events.append((topic, dict(message)))
@@ -976,7 +962,7 @@ def send_event(topic, message, sent_events, used_ids, repositories, settings):
         ],
         "green",
     )
-    count = topic_message_count(topic)
+    count = topic_message_count(topic, settings["bootstrap"])
     if count is None:
         print(paint("Message was sent, but Kafka end offsets could not be read.", "red"))
     else:
@@ -1468,9 +1454,8 @@ def run_demo_cards(settings):
 def print_help():
     print_banner()
     print(paint("Usage:", "cyan", bold=True))
-    print("  python3 scripts/hand_input.py")
-    print("  python3 scripts/hand_input.py --quick")
-    print("  python3 scripts/hand_input.py --help")
+    print("  bash scripts/add_event.sh [--quick|--help]")
+    print("  .\\scripts\\add_event.ps1 [--quick|--help]")
     print(paint("\nOptions:", "cyan", bold=True))
     print("  --quick       Send one kept WatchEvent using all defaults.")
     print("  --help        Show this colorized help.")
