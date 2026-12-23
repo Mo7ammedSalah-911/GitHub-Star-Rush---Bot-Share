@@ -47,8 +47,15 @@ def test_versions_topics_ports_layout():
     assert env["KAFKA_TOPIC"] == "github-stars"
     assert env["KAFKA_DROPPED_TOPIC"] == "github-dropped"
 
-    for port in ("8088","8080","8081","4040","10000","9092"):
-        assert f'"{port}:' in compose
+    for host_port, container_port in (
+        ("8088", "8088"),
+        ("8080", "8080"),
+        ("8081", "8080"),
+        ("4040", "4040"),
+        ("10000", "10000"),
+        ("9092", "9092"),
+    ):
+        assert f":-{host_port}}}:{container_port}" in compose
 
     expected_paths = [
         "docker-compose.yml", ".env.example", ".gitignore", ".vscode/settings.json",
@@ -60,7 +67,8 @@ def test_versions_topics_ports_layout():
         "spark/app/stream_job.py", "spark/app/log4j2.properties",
         "superset/", "superset/README.md", "superset/Dockerfile",
         "superset/superset_config.py", "superset/entrypoint.sh",
-        "superset/create_dashboard.py", "data/", "data/README.md",
+        "superset/create_dashboard.py", "superset/verify_dashboard_data.py",
+        "data/", "data/README.md",
         "data/input/", "data/recorded/", "data/nifi_out/", "data/kafka_out/",
         "checkpoints/", "scripts/", "docs/", "tests/",
     ]

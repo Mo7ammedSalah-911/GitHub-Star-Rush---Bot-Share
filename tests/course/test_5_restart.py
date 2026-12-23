@@ -1,4 +1,5 @@
 from collections import Counter
+import os
 
 from common import (
     ROOT,
@@ -26,21 +27,23 @@ def checkpoint_offsets():
 
 
 def test_spark_checkpoint_and_nifi_restart_delivery():
+    kept_topic = os.getenv("KAFKA_TOPIC", "github-stars")
+    dropped_topic = os.getenv("KAFKA_DROPPED_TOPIC", "github-dropped")
     wait_for_nifi()
     wait_for_spark()
     ensure_fallback_mode()
     prefix, before, _, events = send_fixture("restart")
     original_messages = wait_for_fixture_counts(before, prefix, 18, 5)
     offsets_before = checkpoint_offsets()
-    kept_before_restart = kafka_count("github-stars")
-    dropped_before_restart = kafka_count("github-dropped")
+    kept_before_restart = kafka_count(kept_topic)
+    dropped_before_restart = kafka_count(dropped_topic)
 
     restart_container("spark")
     wait_for_spark()
     wait_until(
         "Spark checkpoint recovery",
-        lambda: kafka_count("github-stars") == kept_before_restart
-        and kafka_count("github-dropped") == dropped_before_restart
+        lambda: kafka_count(kept_topic) == kept_before_restart
+        and kafka_count(dropped_topic) == dropped_before_restart
         and bool(checkpoint_offsets()),
         timeout=180,
     )
@@ -50,10 +53,10 @@ def test_spark_checkpoint_and_nifi_restart_delivery():
     wait_for_nifi()
     ensure_fallback_mode()
     repeated_before = {
-        "kept": kafka_count("github-stars"),
-        "dropped": kafka_count("github-dropped"),
-        "kept_offsets": kafka_partition_offsets("github-stars"),
-        "dropped_offsets": kafka_partition_offsets("github-dropped"),
+        "kept": kafka_count(kept_topic),
+        "dropped": kafka_count(dropped_topic),
+        "kept_offsets": kafka_partition_offsets(kept_topic),
+        "dropped_offsets": kafka_partition_offsets(dropped_topic),
         "source_out": 0,
         "split_out": 0,
     }
@@ -79,7 +82,7 @@ def test_spark_checkpoint_and_nifi_restart_delivery():
     save_evidence("restart", "offsets-after-spark.json", offsets_after_spark)
     save_evidence("restart", "counts.json", {
         "kept_before_restart": kept_before_restart,
-        "kept_after_spark_restart": kafka_count("github-stars") - 18,
+        "kept_after_spark_restart": kafka_count(kept_topic) - 18,
         "duplicate_event_ids": len(repetitions),
         "repeated_kept_messages": len(selected),
     })

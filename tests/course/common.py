@@ -38,6 +38,25 @@ def print_fail(name, detail=""):
     print("[FAIL] " + name + (": " + detail if detail else ""), flush=True)
 
 
+def ensure_isolated_test_stack():
+    expected = {
+        "COMPOSE_PROJECT_NAME": "github-star-rush-tests",
+        "GSR_TEST_ISOLATED": "1",
+        "GSR_TEST_CONTAINER_PREFIX": "gsr-tests-",
+        "KAFKA_TOPIC": "github-stars-test",
+        "KAFKA_DROPPED_TOPIC": "github-dropped-test",
+    }
+    invalid = [
+        name for name, value in expected.items() if os.getenv(name) != value
+    ]
+    if invalid:
+        raise RuntimeError(
+            "Course integration tests require the isolated test stack; invalid "
+            f"environment: {', '.join(invalid)}. Run "
+            "tests/course/run_isolated.sh."
+        )
+
+
 def reset_course_inputs():
     input_dir = ROOT / "data" / "input"
     if not input_dir.exists():
@@ -241,6 +260,13 @@ def wait_for_superset(timeout=300):
 
 
 def docker(*args, timeout=60, check=True):
+    if args and args[0] in {"exec", "restart"} and len(args) > 1:
+        ensure_isolated_test_stack()
+        args = (
+            args[0],
+            os.getenv("GSR_TEST_CONTAINER_PREFIX") + args[1],
+            *args[2:],
+        )
     result = subprocess.run(
         ["docker", *args],
         capture_output=True,
@@ -306,6 +332,8 @@ def processor_out(name):
 
 def set_processor_state(name, state):
     component, revision = find_processor(name)
+    if component.get("state", "").upper() == state.upper():
+        return {"component": component, "revision": revision}
     return nifi_put(
         f"/processors/{component['id']}/run-status",
         {"revision": revision, "state": state},
@@ -474,6 +502,7 @@ def prepare_events(events, prefix, unique_repos=True, latest_offset_minutes=-1):
 
 
 def write_input_events(events, prefix):
+    ensure_isolated_test_stack()
     input_dir = ROOT / "data" / "input"
     input_dir.mkdir(parents=True, exist_ok=True)
     path = input_dir / f"{prefix}.json"

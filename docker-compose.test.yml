@@ -1,0 +1,55 @@
+services:
+  kafka:
+    container_name: gsr-tests-kafka
+
+  kafka-init:
+    container_name: gsr-tests-kafka-init
+    environment:
+      KEPT_TOPIC: github-stars-test
+      DROPPED_TOPIC: github-dropped-test
+
+  nifi:
+    container_name: gsr-tests-nifi
+    volumes:
+      - ./.test-data/input:/data/input
+      - ./.test-data/recorded:/data/recorded
+      - ./.test-data/nifi_out/kept:/data/nifi_out/kept
+      - ./.test-data/nifi_out/dropped:/data/nifi_out/dropped
+
+  nifi-deployer:
+    container_name: gsr-tests-nifi-deployer
+    environment:
+      KAFKA_TOPIC: github-stars-test
+      KAFKA_DROPPED_TOPIC: github-dropped-test
+    volumes:
+      - ./nifi/deploy_flow.py:/app/deploy_flow.py:ro
+      - ./.test-data/flow-export:/export
+
+  spark:
+    container_name: gsr-tests-spark
+    environment:
+      KAFKA_TOPIC: github-stars-test
+      KAFKA_DROPPED_TOPIC: github-dropped-test
+    volumes:
+      - ./spark/app:/opt/app:ro
+      - ./tests:/opt/tests:ro
+      - ./scripts:/opt/scripts:ro
+      - ./.test-data/checkpoints:/checkpoints
+      - ./.test-data/output:/data/output
+      - ./spark/.ivy2:/tmp/ivy
+
+  tests-course:
+    container_name: gsr-tests-course
+    environment:
+      COMPOSE_PROJECT_NAME: github-star-rush-tests
+      GSR_TEST_ISOLATED: "1"
+      GSR_TEST_CONTAINER_PREFIX: gsr-tests-
+      KAFKA_TOPIC: github-stars-test
+      KAFKA_DROPPED_TOPIC: github-dropped-test
+      KAFKA_BOOTSTRAP: kafka:29092
+    volumes:
+      - ./:/opt/repo:ro
+      - ./.test-data:/opt/repo/data
+      - ./.test-data/checkpoints:/opt/repo/checkpoints
+      - ./docs/evidence:/opt/repo/docs/evidence
+      - /var/run/docker.sock:/var/run/docker.sock

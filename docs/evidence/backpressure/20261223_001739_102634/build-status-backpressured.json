@@ -1,0 +1,42 @@
+{
+  "processorStatus": {
+    "groupId": "9fcba91d-01a2-1000-bd10-f80216536c9e",
+    "id": "9fcbade5-01a2-1000-cace-434d261e8e27",
+    "name": "7. Build kept JSON",
+    "runStatus": "Running",
+    "statsLastRefreshed": "00:18:01 UTC",
+    "aggregateSnapshot": {
+      "id": "9fcbade5-01a2-1000-cace-434d261e8e27",
+      "groupId": "9fcba91d-01a2-1000-bd10-f80216536c9e",
+      "name": "7. Build kept JSON",
+      "type": "ReplaceText",
+      "runStatus": "Running",
+      "executionNode": "ALL",
+      "bytesRead": 0,
+      "bytesWritten": 5157,
+      "read": "0 bytes",
+      "written": "5.04 KB",
+      "flowFilesIn": 29,
+      "bytesIn": 5018,
+      "input": "29 (4.9 KB)",
+      "flowFilesOut": 58,
+      "bytesOut": 10314,
+      "output": "58 (10.07 KB)",
+      "taskCount": 29,
+      "tasksDurationNanos": 284632755,
+      "tasks": "29",
+      "tasksDuration": "00:00:00.284",
+      "activeThreadCount": 0,
+      "terminatedThreadCount": 0,
+      "processingPerformanceStatus": {
+        "identifier": "9fcba91d-01a2-1000-bd10-f80216536c9e",
+        "cpuDuration": 0,
+        "contentReadDuration": 0,
+        "contentWriteDuration": 0,
+        "sessionCommitDuration": 0,
+        "garbageCollectionDuration": 0
+      }
+    }
+  },
+  "canRead": true
+}

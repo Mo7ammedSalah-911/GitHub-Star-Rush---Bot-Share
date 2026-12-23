@@ -86,9 +86,9 @@ cp data/recorded/*.json data/input/
 ## Send input or export Kafka
 
 ```bash
-docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py
-docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
-docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py --hand-made
+bash tests/course/run_isolated.sh python /opt/repo/scripts/send_input.py
+bash tests/course/run_isolated.sh python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
+bash tests/course/run_isolated.sh python /opt/repo/scripts/send_input.py --hand-made
 bash scripts/watch_tables.sh
 bash scripts/export_kafka.sh
 ```

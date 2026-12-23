@@ -1,26 +1,34 @@
 # Automated course tests
 
-Run these tests inside the `tests-course` Docker service. The service uses the Compose network endpoints (`nifi`, `kafka`, `spark`, and `superset`), and records timestamped evidence under `docs/evidence/<test-name>/`. It gives each fixture run unique event IDs and current timestamps so tests can run alone or in sequence.
+Run these tests with `tests/course/run_isolated.sh`. They use a separate Compose project, dedicated `github-stars-test` and `github-dropped-test` topics, isolated NiFi input/output folders, Spark checkpoints and CSV output under `.test-data/`, and alternate host ports. They cannot run against or modify the regular dashboard stack. Timestamped evidence is recorded under `docs/evidence/<test-name>/`.
 
 Build and run:
 
 ```bash
-docker compose --profile test build tests-course
-docker compose --profile test run --rm tests-course
+bash tests/course/run_isolated.sh
+```
+
+From Windows PowerShell, select the Docker Desktop context and launch the runner with Git Bash
+(adjust the executable path if Git is installed elsewhere):
+
+```powershell
+$env:DOCKER_CONTEXT = 'desktop-linux'
+docker context show
+& 'D:\Git\bin\bash.exe' tests/course/run_isolated.sh
 ```
 
 Run a single test:
 
 ```bash
-docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only N
+bash tests/course/run_isolated.sh --only N
 ```
 
-The runner removes stale course-generated JSON files from `data/input` before each test by default; `--no-reset` preserves them. Kafka topics and Spark checkpoints remain live: tests use unique event IDs and starting offset snapshots to isolate their own records without discarding stream state.
+The runner clears only course-generated JSON files inside the isolated test input directory before each test by default; `--no-reset` preserves them. The safety guard refuses to run course tests unless the isolated project and test-only topics are configured.
 
 ## 1. Source test
 
 - **Proves:** NiFi reads one saved file, splits exactly 23 events, and records provenance.
-- **Command:** `docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 1`
+- **Command:** `bash tests/course/run_isolated.sh --only 1`
 - **Expected output:** `[OK] fallback source emitted one file and SplitJson emitted 23 events`
 - **Evidence:** `input.json`, source/split status JSON, source connection counts, provenance response.
 - **Screenshot:** NiFi canvas queue counts between `1b. Read saved file (fallback)` and `2. Split events`.
@@ -29,7 +37,7 @@ The runner removes stale course-generated JSON files from `data/input` before ea
 ## 2. Filter test
 
 - **Proves:** NiFi routes sample relationships as 8 stars, 10 activities, 3 unmatched, and 2 duplicates; additional cases verify `MemberEvent`, empty repository, duplicate ID, and `[bot]`.
-- **Command:** `docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 2`
+- **Command:** `bash tests/course/run_isolated.sh --only 2`
 - **Expected output:** `[OK] sample routes 8 stars, 10 activities, 3 unmatched, and 2 duplicates; fixture cases match`
 - **Evidence:** Sample kept/dropped topic messages and per-route counts for the edge cases.
 - **Screenshot:** NiFi relationship counts on `4. Skip duplicate events` and `6. Filter events`.
@@ -38,7 +46,7 @@ The runner removes stale course-generated JSON files from `data/input` before ea
 ## 3. Kafka test
 
 - **Proves:** NiFi publishes the expected message counts and keys; Kafka event IDs match NiFi PutFile outputs.
-- **Command:** `docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 3`
+- **Command:** `bash tests/course/run_isolated.sh --only 3`
 - **Expected output:** `[OK] Kafka delivered 18 kept and 5 dropped messages with matching PutFile IDs`
 - **Evidence:** Per-topic message JSON and per-partition end offsets.
 - **Screenshot:** Kafka UI topics or console consumer output.
@@ -47,7 +55,7 @@ The runner removes stale course-generated JSON files from `data/input` before ea
 ## 4. End-to-end test
 
 - **Proves:** Counts agree across Kafka, Thrift views, CSV snapshots, and the Spark console.
-- **Command:** `docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 4`
+- **Command:** `bash tests/course/run_isolated.sh --only 4`
 - **Expected output:** 18 kept, 5 dropped, 8 stars, 3 bots, 15 humans, 16.7% bot share; the latest-window leaderboard CSV matches the Spark `star_rush` view.
 - **Evidence:** Before/after Thrift values and Spark console log.
 - **Screenshot:** Spark console report and `SUPERSET_URL/superset/dashboard/github-star-rush/`.
@@ -56,7 +64,7 @@ The runner removes stale course-generated JSON files from `data/input` before ea
 ## 5. Restart test
 
 - **Proves:** Spark restarts with its existing checkpoint; restarting NiFi clears its in-memory duplicate cache and allows the same IDs to be published again.
-- **Command:** `docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 5`
+- **Command:** `bash tests/course/run_isolated.sh --only 5`
 - **Expected output:** `[OK] Spark resumed checkpoints; NiFi restart produced the expected repeated IDs`
 - **Evidence:** Checkpoint offset snapshots, topic counts, repeated IDs, and explanation.
 - **Screenshot:** Spark checkpoint state and the NiFi/Spark containers after restart.
@@ -65,7 +73,7 @@ The runner removes stale course-generated JSON files from `data/input` before ea
 ## 6. Back-pressure test
 
 - **Proves:** A five-FlowFile back-pressure threshold pauses upstream production while the Kafka publisher is stopped; resuming drains all events without loss.
-- **Command:** `docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 6`
+- **Command:** `bash tests/course/run_isolated.sh --only 6`
 - **Expected output:** `[OK] back-pressure held at five FlowFiles, drained, and all 18 kept events arrived`
 - **Evidence:** Threshold, stopped processor, queued/back-pressured, drained, and restored status.
 - **Screenshot:** Red/full connection at the threshold, upstream pause, and queue drain.

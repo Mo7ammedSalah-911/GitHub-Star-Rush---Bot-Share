@@ -1,0 +1,40 @@
+{
+  "id": "9fcbaf8d-01a2-1000-e91e-653fb8d03346",
+  "versionedComponentId": "c7bead91-04a2-364c-8165-0c2bfb200fb0",
+  "parentGroupId": "9fcba91d-01a2-1000-bd10-f80216536c9e",
+  "source": {
+    "id": "9fcbade5-01a2-1000-cace-434d261e8e27",
+    "versionedComponentId": "3a9c9225-ab28-36bb-a7bb-5083a0062a1e",
+    "type": "PROCESSOR",
+    "groupId": "9fcba91d-01a2-1000-bd10-f80216536c9e",
+    "name": "7. Build kept JSON",
+    "running": true,
+    "comments": ""
+  },
+  "destination": {
+    "id": "9fcbae23-01a2-1000-68ed-5f5a5c961889",
+    "versionedComponentId": "5e39c9b1-c03b-39bd-9ee5-e513f629c994",
+    "type": "PROCESSOR",
+    "groupId": "9fcba91d-01a2-1000-bd10-f80216536c9e",
+    "name": "8. Publish to Kafka (kept)",
+    "running": true,
+    "comments": ""
+  },
+  "labelIndex": 1,
+  "zIndex": 0,
+  "selectedRelationships": [
+    "success"
+  ],
+  "availableRelationships": [
+    "failure",
+    "success"
+  ],
+  "backPressureObjectThreshold": "5",
+  "backPressureDataSizeThreshold": "1 GB",
+  "flowFileExpiration": "0 sec",
+  "prioritizers": [],
+  "bends": [],
+  "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+  "loadBalanceCompression": "DO_NOT_COMPRESS",
+  "loadBalanceStatus": "LOAD_BALANCE_NOT_CONFIGURED"
+}

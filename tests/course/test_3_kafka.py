@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 
 from common import (
@@ -33,8 +34,10 @@ def test_kafka_messages_match_nifi_outputs():
     dropped = fixture_messages["dropped"]
     assert len(kept) == len(expected_kept) == 18
     assert len(dropped) == len(expected_dropped) == 5
-    assert len(kafka_partition_offsets("github-stars")) == 3
-    assert len(kafka_partition_offsets("github-dropped")) == 1
+    kept_topic = os.getenv("KAFKA_TOPIC", "github-stars")
+    dropped_topic = os.getenv("KAFKA_DROPPED_TOPIC", "github-dropped")
+    assert len(kafka_partition_offsets(kept_topic)) == 3
+    assert len(kafka_partition_offsets(dropped_topic)) == 1
     for message in kept:
         assert set(message) == {"event_id","event_type","repo","is_bot","is_star","created_at"}
         assert "actor" not in message and "login" not in json.dumps(message)
@@ -49,8 +52,8 @@ def test_kafka_messages_match_nifi_outputs():
     save_evidence("kafka", "github-stars.json", kept)
     save_evidence("kafka", "github-dropped.json", dropped)
     save_evidence("kafka", "end-offsets.json", {
-        "github-stars": kafka_partition_offsets("github-stars"),
-        "github-dropped": kafka_partition_offsets("github-dropped"),
+        kept_topic: kafka_partition_offsets(kept_topic),
+        dropped_topic: kafka_partition_offsets(dropped_topic),
     })
     print_ok("Kafka delivered 18 kept and 5 dropped messages with matching PutFile IDs")
     print("SCREENSHOT: Kafka UI topics and consumer output")

@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import uuid
 
@@ -25,8 +26,8 @@ def test_filter_routes_fixture_and_rule_cases():
     wait_for_nifi()
     wait_for_kafka()
     ensure_fallback_mode()
-    kept_topic = "github-stars"
-    dropped_topic = "github-dropped"
+    kept_topic = os.getenv("KAFKA_TOPIC", "github-stars")
+    dropped_topic = os.getenv("KAFKA_DROPPED_TOPIC", "github-dropped")
 
     sample_prefix, sample_before, _, sample = send_fixture("filter-sample")
     expected_sample_kept, expected_sample_dropped = apply_nifi_rules(sample)

@@ -648,15 +648,11 @@ Six tests from the checklist (details and screenshot guidance in `docs/TESTING.m
 
 ### Preparation (exact-count tests)
 
-The supplied `.env.example` already uses `LIVE_SOURCE=off`. For an existing persistent NiFi flow
-that was deployed with live polling enabled, rebuilding it is destructive; use the confirmed
-`--clean` workflow only if you intend to reset the listed project state.
+The sample fixture is synthetic. Run it only through the isolated test stack; do not copy it into
+the production `data/input/` folder, which feeds the live dashboard pipeline.
 
 ```bash
-sed -i 's/^LIVE_SOURCE=.*/LIVE_SOURCE=off/' .env     # Windows: edit .env by hand
-bash start_all.sh --clean
-docker compose logs nifi-deployer                    # wait for "LIVE_SOURCE=off ..."
-cp tests/fixtures/sample_events.json data/input/
+bash tests/course/run_isolated.sh
 ```
 
 ### The six tests
@@ -672,26 +668,32 @@ Procedures and screenshot guidance for each test are in `docs/TESTING.md`.
 | 5 | **Restart** | After restarting NiFi and Spark, the pipeline resumes. | `docker compose restart nifi spark`; Spark resumes from `checkpoints/`; NiFi's in-memory duplicate cache is lost (at-least-once delivery), so explain any duplicates |
 | 6 | **Back-pressure** | NiFi stops upstream work instead of losing data. | Set threshold `5` on the connection before `8. Publish to Kafka (kept)`, stop that processor, feed data; connections turn red, upstream stops, nothing is lost |
 
-### Automated unit-level tests
+### Automated test suite
 
 ```bash
-# Build pinned test environments; no host Python or Java is needed
-docker compose --profile test build tests-unit tests-course
-
-# All unit, Spark edge/window, Thrift, and consistency tests
-docker compose --profile test run --rm tests-unit
-
-# Six NiFi/Kafka/Spark course tests
-docker compose --profile test run --rm tests-course
-
-# Run one course test
-docker compose --profile test run --rm tests-course bash tests/course/run_all.sh --only 5
-
-# Or run the same Docker-only sequence via bash
+# Run unit/consistency checks, then all six isolated NiFi/Kafka/Spark course tests
 bash tests/run_all.sh
+
+# Run only the isolated course tests, or select one by number
+bash tests/course/run_isolated.sh
+bash tests/course/run_isolated.sh --only 5
 ```
 
-`test_transforms.py` applies the NiFi rules in Python (`expected_counts.py`), runs the same data through the Spark functions and prints `[OK]` / `[FAIL]` per check (kept, bots, stars, dropped, top repo).
+On Windows PowerShell, select the Docker Desktop context and invoke the full runner with Git Bash
+(adjust the path if Git is installed elsewhere):
+
+```powershell
+$env:DOCKER_CONTEXT = 'desktop-linux'
+docker context show
+& 'D:\Git\bin\bash.exe' tests/run_all.sh
+```
+
+The full runner executes every `tests/test_*.py` unit/consistency file and all six course tests in
+the isolated `github-star-rush-tests` Compose project, using alternate ports, test-only Kafka topics,
+and separate input, output, and checkpoint paths. It does not target the production topics or
+checkpoints. `tests/test_send_input.py` also runs its validator assertions when pytest imports the file.
+For details about each course test and its evidence, see [`tests/course/README.md`](tests/course/README.md)
+and `docs/TESTING.md`.
 
 <br/>
 

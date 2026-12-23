@@ -24,3 +24,14 @@ def test_clean_cancelled_without_yes_does_not_start_or_remove_services():
     )
     assert result.returncode == 2
     assert "Clean cancelled; no project state was changed." in result.stdout
+
+
+def test_course_stack_uses_separate_topics_and_persistent_paths():
+    compose = (ROOT / "docker-compose.test.yml").read_text(encoding="utf-8")
+    assert "KEPT_TOPIC: github-stars-test" in compose
+    assert "DROPPED_TOPIC: github-dropped-test" in compose
+    assert "KAFKA_TOPIC: github-stars-test" in compose
+    assert "KAFKA_DROPPED_TOPIC: github-dropped-test" in compose
+    assert "./.test-data/input:/data/input" in compose
+    assert "./.test-data/checkpoints:/checkpoints" in compose
+    assert "./.test-data/output:/data/output" in compose

@@ -183,25 +183,31 @@ docker compose logs -f --tail=0 spark
 
 Press `Ctrl+C` to end the log view only; this does not stop the containers.
 
+After a Spark restart and replay, query all dashboard datasets for known synthetic fixture
+markers:
+
+```bash
+docker compose exec superset-setup python /app/verify_dashboard_data.py
+```
+
 ## 6. Send input data and use offline mode
 
 NiFi `GetFile` reads JSON files from `data/input/` and removes each file after reading.
-The saved fixture is `tests/fixtures/sample_events.json`.
+Only put real saved GitHub responses in the production `data/input/` folder. The sample fixture
+is synthetic and must be run through the isolated test stack.
 
 ### Linux / macOS / WSL / Git Bash
 
 ```bash
 cp data/recorded/*.json data/input/
-cp tests/fixtures/sample_events.json data/input/
-docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
+bash tests/course/run_isolated.sh python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
 ```
 
 ### Windows PowerShell
 
 ```powershell
 Copy-Item data/recorded/*.json data/input/
-Copy-Item tests/fixtures/sample_events.json data/input/
-docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
+bash tests/course/run_isolated.sh python /opt/repo/scripts/send_input.py --file /opt/repo/tests/fixtures/sample_events.json
 ```
 
 ### Enter one event directly in Kafka
@@ -238,13 +244,14 @@ bash scripts/add_event.sh --quick
 
 Use `bash scripts/add_event.sh --help` or `.\scripts\add_event.ps1 --help` for the colorized command help.
 
-For the menu, run `docker compose --profile test run --rm tests-course python /opt/repo/scripts/send_input.py`.
+For the menu, run `bash tests/course/run_isolated.sh python /opt/repo/scripts/send_input.py`.
 For one typed event use `--hand-made`.
 
 To switch an already-deployed NiFi flow between live and offline modes, change `LIVE_SOURCE` in
 `.env`, then run `bash start_all.sh --clean` only if you intend to rebuild the persistent flow.
 The script lists what it will delete and requires typing `YES`. Then copy the fixture into input.
-Changing `.env` alone does not change an existing flow.
+Changing `.env` alone does not change an existing flow. The course tests use their own NiFi, Kafka,
+Spark checkpoints, and output folders; they do not publish fixture data into the production topics.
 
 Linux / macOS / WSL / Git Bash:
 
@@ -283,19 +290,23 @@ bash scripts/check_kafka.sh github-dropped 10
 
 ## 8. Run the tests
 
-Build and run all tests inside their Docker images (no host Python or Java installation is required):
+Run the unit/consistency suite and then all six course integration/restart tests:
 
 ```bash
-docker compose --profile test build tests-unit tests-course
-docker compose --profile test run --rm tests-unit
-docker compose --profile test run --rm tests-course
+bash tests/run_all.sh
 ```
 
-Run an individual course test:
+On Windows PowerShell, use the Docker Desktop context and Git Bash (adjust the executable path if needed):
 
-```bash
-docker compose --profile test run --rm tests-course bash /opt/repo/tests/course/run_all.sh --only 5
+```powershell
+$env:DOCKER_CONTEXT = 'desktop-linux'
+docker context show
+& 'D:\Git\bin\bash.exe' tests/run_all.sh
 ```
+
+Both suites use the separate `github-star-rush-tests` Compose project; the course tests use
+test-only topics and isolated test data/checkpoints. To run only the course suite from Git Bash, use
+`bash tests/course/run_isolated.sh`; add `--only 5` to run just the restart test.
 
 ## 9. Stop, restart, and destructive reset
 
