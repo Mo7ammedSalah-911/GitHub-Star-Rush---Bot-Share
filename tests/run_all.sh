@@ -21,4 +21,4 @@ compose=(
 
 "${compose[@]}" build tests-unit
 "${compose[@]}" run --rm tests-unit
-"$BASH" tests/course/run_isolated.sh
+"${BASH:-bash}" tests/course/run_isolated.sh

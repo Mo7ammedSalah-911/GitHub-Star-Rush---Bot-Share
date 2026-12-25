@@ -7,10 +7,15 @@ on:
 jobs:
   docker-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: cp .env.example .env
-      - run: docker compose --profile test build tests-unit tests-course
-      - run: docker compose --profile test run --rm tests-unit
-      - run: docker compose up -d --build
-      - run: docker compose --profile test run --rm tests-course
+      # tests/run_all.sh builds the test images, runs the unit/consistency suite, then the six
+      # NiFi/Kafka/Spark course tests in the isolated github-star-rush-tests Compose project
+      # (test-only Kafka topics, alternate host ports, separate input/output/checkpoint paths).
+      # The course tests refuse to run outside that isolation: they require
+      # COMPOSE_PROJECT_NAME=github-star-rush-tests, GSR_TEST_ISOLATED=1,
+      # GSR_TEST_CONTAINER_PREFIX=gsr-tests- and the *-test topics.
+      - name: Unit, consistency and course tests
+        run: bash tests/run_all.sh
