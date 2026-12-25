@@ -12,20 +12,6 @@ export SPARK_UI_HOST_PORT=14040
 export THRIFT_HOST_PORT=11000
 export SUPERSET_HOST_PORT=18088
 
-# NiFi reads files from /data/input and deletes them, and writes into
-# /data/recorded and /data/nifi_out/*, all as the container's nifi user. On Linux,
-# a missing bind-mount folder is created by Docker as root:root, and GetFile then
-# halts with "Directory '/data/input' does not have sufficient permissions". Create
-# the folders first and make them writable, the way start_all.sh does for the main
-# stack.
-mkdir -p .test-data/input .test-data/recorded .test-data/nifi_out/kept \
-  .test-data/nifi_out/dropped .test-data/checkpoints .test-data/output \
-  .test-data/flow-export
-chmod 777 .test-data .test-data/input .test-data/recorded .test-data/nifi_out/kept \
-  .test-data/nifi_out/dropped .test-data/checkpoints .test-data/output \
-  .test-data/flow-export 2>/dev/null ||
-  echo "Could not update .test-data folder permissions; if it was created by Docker as root, remove it and rerun."
-
 if [[ $# -eq 0 ]]; then
   set -- bash /opt/repo/tests/course/run_all.sh
 elif [[ "$1" == "--only" || "$1" == "--no-reset" ]]; then
@@ -41,6 +27,21 @@ compose=(
 )
 
 "${compose[@]}" build tests-course
+
+# The .test-data folders are bind mounts, and Docker creates a missing one as
+# root:root. NiFi runs as the unprivileged nifi user and must be able to list
+# /data/input and delete each file it reads (Keep Source File=false); on Linux a
+# root-owned folder makes GetFile halt with "Directory '/data/input' does not have
+# sufficient permissions", so no fixture ever reaches Kafka or Spark. The tests-course
+# container runs as root and mounts the same folders, so prepare them from inside it.
+"${compose[@]}" run --rm --no-deps tests-course sh -c '
+  mkdir -p /opt/repo/data/input /opt/repo/data/recorded /opt/repo/data/nifi_out/kept \
+    /opt/repo/data/nifi_out/dropped /opt/repo/data/checkpoints /opt/repo/data/output \
+    /opt/repo/data/flow-export &&
+  chmod 777 /opt/repo/data /opt/repo/data/input /opt/repo/data/recorded \
+    /opt/repo/data/nifi_out/kept /opt/repo/data/nifi_out/dropped \
+    /opt/repo/data/checkpoints /opt/repo/data/output /opt/repo/data/flow-export
+'
 
 ready=1
 for service in kafka kafka-init nifi spark nifi-deployer; do
