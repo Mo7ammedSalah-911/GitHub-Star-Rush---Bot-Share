@@ -294,7 +294,11 @@ def nifi_post(path, body):
 
 def nifi_put(path, body):
     response = requests.put(NIFI_URL + path, json=body, timeout=15)
-    response.raise_for_status()
+    if response.status_code >= 400:
+        raise requests.HTTPError(
+            f"NiFi PUT {path} -> {response.status_code}: {response.text[:800]}",
+            response=response,
+        )
     return response.json()
 
 
