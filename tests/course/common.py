@@ -286,6 +286,35 @@ def nifi_get(path):
     return response.json()
 
 
+def set_connection_threshold(name_source, name_destination, threshold, relationship=None):
+    """Set a connection's back-pressure threshold and confirm NiFi applied it.
+
+    NiFi 1.28 applies this update but can still answer 409 "Cannot update the
+    relationships for Connection" for the same PUT, so the effective value is
+    read back from NiFi instead of trusting the response code.
+    """
+    component, _ = find_connection(name_source, name_destination, relationship)
+    component = dict(component)
+    component["backPressureObjectThreshold"] = str(threshold)
+    _, revision = find_connection(name_source, name_destination, relationship)
+    try:
+        nifi_put(
+            f"/connections/{component['id']}",
+            {"revision": revision, "component": component},
+        )
+    except requests.HTTPError as error:
+        response = error.response
+        if response is None or "Cannot update the relationships" not in response.text:
+            raise
+    applied, _ = find_connection(name_source, name_destination, relationship)
+    if str(applied["backPressureObjectThreshold"]) != str(threshold):
+        raise RuntimeError(
+            "NiFi did not apply the back-pressure threshold: "
+            f"{applied['backPressureObjectThreshold']} != {threshold}"
+        )
+    return applied
+
+
 def nifi_post(path, body):
     response = requests.post(NIFI_URL + path, json=body, timeout=30)
     response.raise_for_status()
@@ -525,6 +554,22 @@ def send_events(events, prefix, unique_repos=True, latest_offset_minutes=-1):
     return path, prepared
 
 
+def fixture_offsets():
+    """Kafka offsets and processor counters to measure a fixture run against."""
+    kept_topic = os.getenv("KAFKA_TOPIC", "github-stars")
+    dropped_topic = os.getenv("KAFKA_DROPPED_TOPIC", "github-dropped")
+    kept_offsets = kafka_partition_offsets(kept_topic)
+    dropped_offsets = kafka_partition_offsets(dropped_topic)
+    return {
+        "kept": sum(kept_offsets.values()),
+        "dropped": sum(dropped_offsets.values()),
+        "kept_offsets": kept_offsets,
+        "dropped_offsets": dropped_offsets,
+        "source_out": processor_out("1b. Read saved file (fallback)"),
+        "split_out": processor_out("2. Split events (one per FlowFile)"),
+    }
+
+
 def send_fixture(
     test_name,
     filename="sample_events.json",
@@ -535,18 +580,7 @@ def send_fixture(
     source = ROOT / "tests" / "fixtures" / filename
     events = json.loads(source.read_text(encoding="utf-8"))
     prefix = f"{test_name}-{uuid.uuid4().hex[:8]}"
-    kept_topic = os.getenv("KAFKA_TOPIC", "github-stars")
-    dropped_topic = os.getenv("KAFKA_DROPPED_TOPIC", "github-dropped")
-    kept_offsets = kafka_partition_offsets(kept_topic)
-    dropped_offsets = kafka_partition_offsets(dropped_topic)
-    before = {
-        "kept": sum(kept_offsets.values()),
-        "dropped": sum(dropped_offsets.values()),
-        "kept_offsets": kept_offsets,
-        "dropped_offsets": dropped_offsets,
-        "source_out": processor_out("1b. Read saved file (fallback)"),
-        "split_out": processor_out("2. Split events (one per FlowFile)"),
-    }
+    before = fixture_offsets()
     path, prepared = send_events(
         events,
         prefix,
@@ -554,6 +588,45 @@ def send_fixture(
         latest_offset_minutes=latest_offset_minutes,
     )
     return prefix, before, path, prepared
+
+
+def send_fixture_files(
+    test_name,
+    filename="sample_events.json",
+    files=5,
+    unique_repos=True,
+    latest_offset_minutes=-1,
+):
+    """Feed the fixture as several input files instead of one.
+
+    GetFile reads one file per scheduled run, so one file per batch means one
+    processing session per batch. A single file with all 23 events can be
+    committed to the kept connection in one session, which makes the queue jump
+    from empty to the whole fixture at once and leaves back-pressure nothing to
+    hold; the back-pressure test needs the events to arrive in several sessions.
+    """
+    wait_for_kafka()
+    source = ROOT / "tests" / "fixtures" / filename
+    events = json.loads(source.read_text(encoding="utf-8"))
+    prefix = f"{test_name}-{uuid.uuid4().hex[:8]}"
+    before = fixture_offsets()
+    prepared = prepare_events(
+        events,
+        prefix,
+        unique_repos=unique_repos,
+        latest_offset_minutes=latest_offset_minutes,
+    )
+    ensure_isolated_test_stack()
+    input_dir = ROOT / "data" / "input"
+    input_dir.mkdir(parents=True, exist_ok=True)
+    batch_size = max(1, -(-len(prepared) // files))
+    paths = []
+    for start in range(0, len(prepared), batch_size):
+        chunk = prepared[start:start + batch_size]
+        path = input_dir / f"{prefix}-{start // batch_size:02d}.json"
+        path.write_text(json.dumps(chunk, indent=2), encoding="utf-8")
+        paths.append(path)
+    return prefix, before, paths, prepared
 
 
 def wait_for_fixture_counts(before, prefix, kept_count, dropped_count, timeout=180):

@@ -4,10 +4,10 @@ from common import (
     ensure_fallback_mode,
     find_connection,
     find_processor,
-    nifi_put,
     processor_status,
     save_evidence,
-    send_fixture,
+    send_fixture_files,
+    set_connection_threshold,
     set_processor_state,
     wait_for_nifi,
     wait_for_fixture_counts,
@@ -23,7 +23,6 @@ def test_backpressure_stops_and_drains_without_loss():
     destination = "8. Publish to Kafka (kept)"
     connection, _ = find_connection(source, destination)
     original_threshold = str(connection["backPressureObjectThreshold"])
-    queue_id = connection["id"]
     threshold = 5
     expected_kept = 18
     publisher_stopped = False
@@ -31,13 +30,11 @@ def test_backpressure_stops_and_drains_without_loss():
     try:
         set_processor_state(destination, "STOPPED")
         publisher_stopped = True
-        connection["backPressureObjectThreshold"] = str(threshold)
-        _, revision = find_connection(source, destination)
-        nifi_put(f"/connections/{queue_id}", {"revision": revision, "component": connection})
+        connection = set_connection_threshold(source, destination, threshold)
         save_evidence("backpressure", "threshold-set.json", connection)
         save_evidence("backpressure", "publisher-stopped.json", processor_status(find_processor(destination)[0]["id"]))
         save_evidence("backpressure", "queue-stopped.json", connection_counts(source, destination))
-        prefix, before, input_path, _ = send_fixture("backpressure")
+        prefix, before, input_paths, _ = send_fixture_files("backpressure")
 
         def threshold_reached():
             status = connection_counts(source, destination)
@@ -85,7 +82,7 @@ def test_backpressure_stops_and_drains_without_loss():
         )
         selected = fixture_messages["kept"]
         assert len(selected) == expected_kept
-        assert input_path.exists() is False
+        assert not any(path.exists() for path in input_paths)
         save_evidence("backpressure", "queue-drained.json", connection_counts(source, destination))
         save_evidence("backpressure", "kept-messages.json", selected)
         print_ok("back-pressure paused upstream, drained, and all 18 kept events arrived")
@@ -94,13 +91,8 @@ def test_backpressure_stops_and_drains_without_loss():
             if not publisher_stopped:
                 set_processor_state(destination, "STOPPED")
                 publisher_stopped = True
-            fresh_connection, revision = find_connection(source, destination)
-            fresh_connection["backPressureObjectThreshold"] = original_threshold
-            nifi_put(f"/connections/{queue_id}", {
-                "revision": revision,
-                "component": fresh_connection,
-            })
-            save_evidence("backpressure", "threshold-restored.json", fresh_connection)
+            restored = set_connection_threshold(source, destination, original_threshold)
+            save_evidence("backpressure", "threshold-restored.json", restored)
         finally:
             if publisher_stopped:
                 set_processor_state(destination, "RUNNING")
